@@ -1,0 +1,478 @@
+{
+  "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+  "events": [
+    {
+      "id": "evt_24e2dc5b7001YpAlT1fu98c5Qd",
+      "created": 1796607952311,
+      "type": "session.created",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "slug": "brave-rocket",
+        "version": "2.4.5",
+        "projectID": "79aed659378e89061abd048e714286ce7777af58",
+        "location": "<path>",
+        "subpath": "",
+        "title": "permission",
+        "permissions": [
+          {
+            "action": "shell",
+            "resource": "*",
+            "effect": "ask"
+          }
+        ]
+      }
+    },
+    {
+      "id": "evt_24e2dc5bd001J9yXdMhoZgO5sE",
+      "created": 1796607952317,
+      "type": "session.inbox.enqueued",
+      "data": {
+        "inboxID": "msg_24e2dc5bc001nvU5FHQP0wizFr",
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "Run the shell command: echo ok . Then reply with one word."
+          },
+          "delivery": "steer"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2dc5bf001ht4tLCWj3cFqmi",
+      "created": 1796607952319,
+      "type": "session.execution.started",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ"
+      }
+    },
+    {
+      "id": "evt_24e2dc5c50010Q14S2GYKhmP9e",
+      "created": 1796607952325,
+      "type": "session.inbox.delivered",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "inboxID": "msg_24e2dc5bc001nvU5FHQP0wizFr"
+      }
+    },
+    {
+      "id": "evt_24e2dd2c9001kSNKQqqdFMqm46",
+      "created": 1796607955657,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+        "started": 1796607952336
+      }
+    },
+    {
+      "id": "evt_24e2dd2ca001PluN2OIRvc7te8",
+      "created": 1796607955658,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA"
+      }
+    },
+    {
+      "id": "evt_24e2dd2cb001hncar5Yu87ryDz",
+      "created": 1796607955659,
+      "type": "session.reasoning.started",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2dd6bc0016Sz4ZzwvCM1B10",
+      "created": 1796607956668,
+      "type": "session.reasoning.ended",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+        "ordinal": 0,
+        "text": ""
+      }
+    },
+    {
+      "id": "evt_24e2dd71e001NjAHDafoMHoiKI",
+      "created": 1796607956766,
+      "type": "session.tool.input.started",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+        "id": "call_4e0a9d335c66679e7a74aed8",
+        "name": "shell"
+      }
+    },
+    {
+      "id": "evt_24e2dd720001kSbLrOwZvc66YB",
+      "created": 1796607956768,
+      "type": "session.tool.input.ended",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+        "id": "call_4e0a9d335c66679e7a74aed8",
+        "text": "{\"command\": \"echo ok\"}"
+      }
+    },
+    {
+      "id": "evt_24e2dd7220010HsrTVJjOVu2Qm",
+      "created": 1796607956770,
+      "type": "session.tool.called",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+        "id": "call_4e0a9d335c66679e7a74aed8",
+        "input": {
+          "command": "echo ok"
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2dd7240014TIYSIaa6c9lwa",
+      "created": 1796607956772,
+      "type": "permission.asked",
+      "data": {
+        "id": "per_24e2dd723001EYl3DYyF5YAwLN",
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "action": "shell",
+        "resources": [
+          "echo ok"
+        ],
+        "save": [
+          "echo *"
+        ],
+        "source": {
+          "type": "tool",
+          "messageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+          "id": "call_4e0a9d335c66679e7a74aed8"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2dd7280015B4rRgcyD9oJn1",
+      "created": 1796607956776,
+      "type": "permission.replied",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "requestID": "per_24e2dd723001EYl3DYyF5YAwLN",
+        "reply": "once"
+      }
+    },
+    {
+      "id": "evt_24e2dd73d002zWRHhyHc11I3g3",
+      "created": 1796607956797,
+      "type": "session.tool.progress",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+        "id": "call_4e0a9d335c66679e7a74aed8",
+        "metadata": {
+          "shellID": "sh_24e2dd729001sRpGh5OM5DRPBY"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2dd74f001p92X3YuBGt8Dbl",
+      "created": 1796607956815,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA"
+      }
+    },
+    {
+      "id": "evt_24e2dd76e001K7xBXFWF8FKl0y",
+      "created": 1796607956846,
+      "type": "session.tool.success",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+        "id": "call_4e0a9d335c66679e7a74aed8",
+        "content": [
+          {
+            "type": "text",
+            "text": "ok\n"
+          }
+        ],
+        "metadata": {
+          "status": "completed",
+          "truncated": false,
+          "exit": 0
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2dd770001IdTJj9xET89kOj",
+      "created": 1796607956848,
+      "type": "session.step.ended",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+        "finish": "tool-calls",
+        "tokens": {
+          "input": 6670,
+          "output": 39,
+          "reasoning": 126,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2dd771001WwWfumZW5BcgEc",
+      "created": 1796607956849,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "cost": 0,
+        "tokens": {
+          "input": 6670,
+          "output": 39,
+          "reasoning": 126,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2ddfed0017TLi6RVtERla53",
+      "created": 1796607959021,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2dd779001G9O5itJrbAJ2xx",
+        "started": 1796607956864
+      }
+    },
+    {
+      "id": "evt_24e2ddfef001RrdpeoDmnokim5",
+      "created": 1796607959023,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dd779001G9O5itJrbAJ2xx"
+      }
+    },
+    {
+      "id": "evt_24e2ddfef002q7eST1vQEnSOeS",
+      "created": 1796607959023,
+      "type": "session.text.started",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dd779001G9O5itJrbAJ2xx",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2ddff0001FtlRZNsS2GXkaU",
+      "created": 1796607959024,
+      "type": "session.text.delta",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dd779001G9O5itJrbAJ2xx",
+        "ordinal": 0,
+        "delta": "ok"
+      }
+    },
+    {
+      "id": "evt_24e2ddff0002B4E4rG7O51DDVO",
+      "created": 1796607959024,
+      "type": "session.text.ended",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dd779001G9O5itJrbAJ2xx",
+        "ordinal": 0,
+        "text": "ok"
+      }
+    },
+    {
+      "id": "evt_24e2de01a001qGsBf12L0jU5IW",
+      "created": 1796607959067,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dd779001G9O5itJrbAJ2xx"
+      }
+    },
+    {
+      "id": "evt_24e2de01c001tbB7Mkrc3VNGkm",
+      "created": 1796607959068,
+      "type": "session.step.ended",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "assistantMessageID": "msg_24e2dd779001G9O5itJrbAJ2xx",
+        "finish": "stop",
+        "tokens": {
+          "input": 192,
+          "output": 3,
+          "reasoning": 0,
+          "cache": {
+            "read": 7808,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2de01c0024SmikallBlzMgn",
+      "created": 1796607959068,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ",
+        "cost": 0,
+        "tokens": {
+          "input": 6862,
+          "output": 42,
+          "reasoning": 126,
+          "cache": {
+            "read": 8960,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2de01e001ePvaYUphdplSBY",
+      "created": 1796607959070,
+      "type": "session.execution.succeeded",
+      "data": {
+        "sessionID": "ses_db1d23a4affeDlOCE3EeIBAIsJ"
+      }
+    }
+  ],
+  "history": [
+    {
+      "id": "msg_24e2dc5bc001nvU5FHQP0wizFr",
+      "time": {
+        "created": 1796607952325
+      },
+      "text": "Run the shell command: echo ok . Then reply with one word.",
+      "type": "user"
+    },
+    {
+      "id": "msg_24e2dc5cb001FPFkVgHTkk6twA",
+      "time": {
+        "created": 1796607952336,
+        "firstToken": 1796607955658,
+        "streamed": 1796607956815,
+        "completed": 1796607956848
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "time": {
+            "created": 1796607955659,
+            "completed": 1796607956668
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_4e0a9d335c66679e7a74aed8",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "echo ok"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "ok\n"
+              }
+            ],
+            "metadata": {
+              "status": "completed",
+              "truncated": false,
+              "exit": 0
+            }
+          },
+          "time": {
+            "created": 1796607956766,
+            "ran": 1796607956770,
+            "completed": 1796607956846
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "cost": 0,
+      "tokens": {
+        "input": 6670,
+        "output": 39,
+        "reasoning": 126,
+        "cache": {
+          "read": 1152,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e2dd779001G9O5itJrbAJ2xx",
+      "time": {
+        "created": 1796607956864,
+        "firstToken": 1796607959023,
+        "streamed": 1796607959067,
+        "completed": 1796607959068
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "ok"
+        }
+      ],
+      "finish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 192,
+        "output": 3,
+        "reasoning": 0,
+        "cache": {
+          "read": 7808,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e2de01e001ePvaYUphdplSBY",
+      "time": {
+        "created": 1796607959070
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

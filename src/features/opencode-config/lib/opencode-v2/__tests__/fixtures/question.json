@@ -1,0 +1,618 @@
+{
+  "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+  "events": [
+    {
+      "id": "evt_24e2da494001EakzuXzwtQx3m2",
+      "created": 1796607943828,
+      "type": "session.created",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "slug": "clever-moon",
+        "version": "2.4.5",
+        "projectID": "79aed659378e89061abd048e714286ce7777af58",
+        "location": "<path>",
+        "subpath": "",
+        "title": "question"
+      }
+    },
+    {
+      "id": "evt_24e2da49d001l537wfLtrYjnrT",
+      "created": 1796607943837,
+      "type": "session.inbox.enqueued",
+      "data": {
+        "inboxID": "msg_24e2da49a0016PVFdtoc2fFoVK",
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "Use your question tool to ask me two questions at once: (1) which color I prefer, red or blue; (2) which fruits I like, allowing multiple choices among apple, pear, grape. After I answer, reply with one short sentence."
+          },
+          "delivery": "steer"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2da49f001FRyq3bCOqVlFp3",
+      "created": 1796607943839,
+      "type": "session.execution.started",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c"
+      }
+    },
+    {
+      "id": "evt_24e2da4a5001Mtk7LevKCRoBag",
+      "created": 1796607943845,
+      "type": "session.inbox.delivered",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "inboxID": "msg_24e2da49a0016PVFdtoc2fFoVK"
+      }
+    },
+    {
+      "id": "evt_24e2da845001bODlys4IhyRdmS",
+      "created": 1796607944773,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+        "started": 1796607943853
+      }
+    },
+    {
+      "id": "evt_24e2da8470010fXXImLUdO4EXH",
+      "created": 1796607944775,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip"
+      }
+    },
+    {
+      "id": "evt_24e2da8480014kRhr3Cdpu9Pp9",
+      "created": 1796607944776,
+      "type": "session.reasoning.started",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2daaf10018pQeXzGb496PIu",
+      "created": 1796607945457,
+      "type": "session.reasoning.ended",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+        "ordinal": 0,
+        "text": ""
+      }
+    },
+    {
+      "id": "evt_24e2dabf3001Ug8kbeMa9GuSZP",
+      "created": 1796607945715,
+      "type": "session.tool.input.started",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+        "id": "call_408f046e9893ac753e64d9d0",
+        "name": "question"
+      }
+    },
+    {
+      "id": "evt_24e2dabf8001QWp8dw6ZAJbk58",
+      "created": 1796607945720,
+      "type": "session.tool.input.ended",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+        "id": "call_408f046e9893ac753e64d9d0",
+        "text": "{\"questions\": [{\"question\": \"Which color do you prefer, red or blue?\", \"header\": \"Color\", \"options\": [{\"label\": \"Red\", \"description\": \"Warm, bold color\"}, {\"label\": \"Blue\", \"description\": \"Cool, calm color\"}]}, {\"question\": \"Which fruits do you like? You can pick more than one.\", \"header\": \"Fruits\", \"multiple\": true, \"options\": [{\"label\": \"Apple\", \"description\": \"Crisp and sweet\"}, {\"label\": \"Pear\", \"description\": \"Soft and mellow\"}, {\"label\": \"Grape\", \"description\": \"Juicy and small\"}]}]}"
+      }
+    },
+    {
+      "id": "evt_24e2dabfa001xPoK0gLI67SSTk",
+      "created": 1796607945722,
+      "type": "session.tool.called",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+        "id": "call_408f046e9893ac753e64d9d0",
+        "input": {
+          "questions": [
+            {
+              "question": "Which color do you prefer, red or blue?",
+              "header": "Color",
+              "options": [
+                {
+                  "label": "Red",
+                  "description": "Warm, bold color"
+                },
+                {
+                  "label": "Blue",
+                  "description": "Cool, calm color"
+                }
+              ]
+            },
+            {
+              "question": "Which fruits do you like? You can pick more than one.",
+              "header": "Fruits",
+              "multiple": true,
+              "options": [
+                {
+                  "label": "Apple",
+                  "description": "Crisp and sweet"
+                },
+                {
+                  "label": "Pear",
+                  "description": "Soft and mellow"
+                },
+                {
+                  "label": "Grape",
+                  "description": "Juicy and small"
+                }
+              ]
+            }
+          ]
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2dabfe002IflvHraKh4Z4dn",
+      "created": 1796607945726,
+      "type": "form.created",
+      "data": {
+        "form": {
+          "id": "frm_24e2dabfe0011Cbqq3vK7naEr1",
+          "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+          "title": "Questions",
+          "metadata": {
+            "kind": "question",
+            "tool": {
+              "messageID": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+              "id": "call_408f046e9893ac753e64d9d0"
+            }
+          },
+          "fields": [
+            {
+              "key": "q0",
+              "title": "Color",
+              "description": "Which color do you prefer, red or blue?",
+              "type": "string",
+              "options": [
+                {
+                  "value": "Red",
+                  "label": "Red",
+                  "description": "Warm, bold color"
+                },
+                {
+                  "value": "Blue",
+                  "label": "Blue",
+                  "description": "Cool, calm color"
+                }
+              ],
+              "custom": true
+            },
+            {
+              "key": "q1",
+              "title": "Fruits",
+              "description": "Which fruits do you like? You can pick more than one.",
+              "type": "multiselect",
+              "options": [
+                {
+                  "value": "Apple",
+                  "label": "Apple",
+                  "description": "Crisp and sweet"
+                },
+                {
+                  "value": "Pear",
+                  "label": "Pear",
+                  "description": "Soft and mellow"
+                },
+                {
+                  "value": "Grape",
+                  "label": "Grape",
+                  "description": "Juicy and small"
+                }
+              ],
+              "custom": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "evt_24e2dac02001b307N422kUQOK7",
+      "created": 1796607945731,
+      "type": "form.replied",
+      "data": {
+        "id": "frm_24e2dabfe0011Cbqq3vK7naEr1",
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "answer": {
+          "q0": "Red",
+          "q1": [
+            "Apple",
+            "Pear"
+          ]
+        }
+      }
+    },
+    {
+      "id": "evt_24e2dac03001ImM1zHrbkYNeU4",
+      "created": 1796607945731,
+      "type": "session.tool.success",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+        "id": "call_408f046e9893ac753e64d9d0",
+        "content": [
+          {
+            "type": "text",
+            "text": "User has answered your questions: \"Which color do you prefer, red or blue?\"=\"Red\", \"Which fruits do you like? You can pick more than one.\"=\"Apple, Pear\". You can now continue with the user's answers in mind."
+          }
+        ],
+        "metadata": {
+          "answers": [
+            [
+              "Red"
+            ],
+            [
+              "Apple",
+              "Pear"
+            ]
+          ],
+          "truncated": false
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2dac29001Y62Zx8GUAlTYhf",
+      "created": 1796607945769,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip"
+      }
+    },
+    {
+      "id": "evt_24e2dac2b001KDvwierZAba23o",
+      "created": 1796607945771,
+      "type": "session.step.ended",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+        "finish": "tool-calls",
+        "tokens": {
+          "input": 6708,
+          "output": 177,
+          "reasoning": 73,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2dac2c001ScU0hQHSTv5tMk",
+      "created": 1796607945772,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "cost": 0,
+        "tokens": {
+          "input": 6708,
+          "output": 177,
+          "reasoning": 73,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2db3b7001uuANq6fPLg2lJJ",
+      "created": 1796607947704,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2dac35001AHak7iLmYk3Q25",
+        "started": 1796607945786
+      }
+    },
+    {
+      "id": "evt_24e2db3ba001cB0d0Od8cXPGc0",
+      "created": 1796607947706,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2dac35001AHak7iLmYk3Q25"
+      }
+    },
+    {
+      "id": "evt_24e2db3bb001msM6Fb93pXBueA",
+      "created": 1796607947707,
+      "type": "session.reasoning.started",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2dac35001AHak7iLmYk3Q25",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2db4f8001T6RKtXZ8mhST9M",
+      "created": 1796607948024,
+      "type": "session.reasoning.ended",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2dac35001AHak7iLmYk3Q25",
+        "ordinal": 0,
+        "text": ""
+      }
+    },
+    {
+      "id": "evt_24e2db4fc001BE7jlJLSwFk7nz",
+      "created": 1796607948028,
+      "type": "session.text.started",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2dac35001AHak7iLmYk3Q25",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2db4fe001X5uEhdU2IDE4CC",
+      "created": 1796607948030,
+      "type": "session.text.delta",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2dac35001AHak7iLmYk3Q25",
+        "ordinal": 0,
+        "delta": "You prefer red and like apples and pears."
+      }
+    },
+    {
+      "id": "evt_24e2db4fe002GgwXA4RmfGbS9j",
+      "created": 1796607948030,
+      "type": "session.text.ended",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2dac35001AHak7iLmYk3Q25",
+        "ordinal": 0,
+        "text": "You prefer red and like apples and pears."
+      }
+    },
+    {
+      "id": "evt_24e2db522001P505Y1xGKMnxbq",
+      "created": 1796607948066,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2dac35001AHak7iLmYk3Q25"
+      }
+    },
+    {
+      "id": "evt_24e2db524001g6bsgEwyr7Y3Lw",
+      "created": 1796607948068,
+      "type": "session.step.ended",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "assistantMessageID": "msg_24e2dac35001AHak7iLmYk3Q25",
+        "finish": "stop",
+        "tokens": {
+          "input": 363,
+          "output": 12,
+          "reasoning": 16,
+          "cache": {
+            "read": 7808,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2db5250015q5XBKjuzXkIB9",
+      "created": 1796607948069,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c",
+        "cost": 0,
+        "tokens": {
+          "input": 7071,
+          "output": 189,
+          "reasoning": 89,
+          "cache": {
+            "read": 8960,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2db528001dKiHS4FOSG6r6l",
+      "created": 1796607948072,
+      "type": "session.execution.succeeded",
+      "data": {
+        "sessionID": "ses_db1d25b6dffeig2DdRthQ6nt5c"
+      }
+    }
+  ],
+  "history": [
+    {
+      "id": "msg_24e2da49a0016PVFdtoc2fFoVK",
+      "time": {
+        "created": 1796607943845
+      },
+      "text": "Use your question tool to ask me two questions at once: (1) which color I prefer, red or blue; (2) which fruits I like, allowing multiple choices among apple, pear, grape. After I answer, reply with one short sentence.",
+      "type": "user"
+    },
+    {
+      "id": "msg_24e2da4a9001m9Pg2AwMGtlRip",
+      "time": {
+        "created": 1796607943853,
+        "firstToken": 1796607944775,
+        "streamed": 1796607945769,
+        "completed": 1796607945771
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "time": {
+            "created": 1796607944776,
+            "completed": 1796607945457
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_408f046e9893ac753e64d9d0",
+          "name": "question",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "questions": [
+                {
+                  "question": "Which color do you prefer, red or blue?",
+                  "header": "Color",
+                  "options": [
+                    {
+                      "label": "Red",
+                      "description": "Warm, bold color"
+                    },
+                    {
+                      "label": "Blue",
+                      "description": "Cool, calm color"
+                    }
+                  ]
+                },
+                {
+                  "question": "Which fruits do you like? You can pick more than one.",
+                  "header": "Fruits",
+                  "multiple": true,
+                  "options": [
+                    {
+                      "label": "Apple",
+                      "description": "Crisp and sweet"
+                    },
+                    {
+                      "label": "Pear",
+                      "description": "Soft and mellow"
+                    },
+                    {
+                      "label": "Grape",
+                      "description": "Juicy and small"
+                    }
+                  ]
+                }
+              ]
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "User has answered your questions: \"Which color do you prefer, red or blue?\"=\"Red\", \"Which fruits do you like? You can pick more than one.\"=\"Apple, Pear\". You can now continue with the user's answers in mind."
+              }
+            ],
+            "metadata": {
+              "answers": [
+                [
+                  "Red"
+                ],
+                [
+                  "Apple",
+                  "Pear"
+                ]
+              ],
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796607945715,
+            "ran": 1796607945722,
+            "completed": 1796607945731
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "cost": 0,
+      "tokens": {
+        "input": 6708,
+        "output": 177,
+        "reasoning": 73,
+        "cache": {
+          "read": 1152,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e2dac35001AHak7iLmYk3Q25",
+      "time": {
+        "created": 1796607945786,
+        "firstToken": 1796607947706,
+        "streamed": 1796607948066,
+        "completed": 1796607948068
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "time": {
+            "created": 1796607947707,
+            "completed": 1796607948024
+          }
+        },
+        {
+          "type": "text",
+          "text": "You prefer red and like apples and pears."
+        }
+      ],
+      "finish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 363,
+        "output": 12,
+        "reasoning": 16,
+        "cache": {
+          "read": 7808,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e2db528001dKiHS4FOSG6r6l",
+      "time": {
+        "created": 1796607948072
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

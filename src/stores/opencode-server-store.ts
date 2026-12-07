@@ -1,11 +1,16 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { invoke } from "@tauri-apps/api/core";
+import type { ServerProtocol } from "@/features/opencode-config/lib/opencode-server-protocol";
 
 export interface OpencodeServerEntry {
   folderPath: string;
   port: number;
   pid: number;
+  /** Server generation, decided from `opencode --version` when MDium started it. */
+  protocol?: ServerProtocol;
+  /** Basic-auth password MDium started the server with (memory only, never persisted). */
+  password?: string;
 }
 
 interface OpencodeServerState {
@@ -15,8 +20,13 @@ interface OpencodeServerState {
   /** Allocate a port for a folder (returns existing if already allocated) */
   allocatePort: (folderPath: string) => number;
 
-  /** Register a running server with its PID */
-  registerServer: (folderPath: string, port: number, pid: number) => void;
+  /** Register a running server with its PID, generation and password */
+  registerServer: (
+    folderPath: string,
+    port: number,
+    pid: number,
+    auth?: { protocol: ServerProtocol; password: string },
+  ) => void;
 
   /** Get server entry for a folder */
   getServer: (folderPath: string) => OpencodeServerEntry | undefined;
@@ -50,11 +60,11 @@ export const useOpencodeServerStore = create<OpencodeServerState>()(
         return port;
       },
 
-      registerServer: (folderPath: string, port: number, pid: number) => {
+      registerServer: (folderPath, port, pid, auth) => {
         set((s) => ({
           servers: {
             ...s.servers,
-            [folderPath]: { folderPath, port, pid },
+            [folderPath]: { folderPath, port, pid, ...(auth ?? {}) },
           },
         }));
       },
@@ -99,6 +109,13 @@ export const useOpencodeServerStore = create<OpencodeServerState>()(
     }),
     {
       name: "mdium-opencode-servers",
+      // Persist only what the merge below needs (ports); passwords stay in memory.
+      partialize: (state) => ({
+        nextPort: state.nextPort,
+        servers: Object.fromEntries(
+          Object.entries(state.servers).map(([k, e]) => [k, { folderPath: e.folderPath, port: e.port, pid: e.pid }]),
+        ),
+      }),
       // PID is invalid after app restart — discard stale server entries
       // but preserve nextPort to avoid port collisions with zombie processes
       merge: (persistedState, currentState) => {

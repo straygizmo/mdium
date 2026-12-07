@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { create } from "zustand";
-import { createOpencodeClient, type OpencodeClient } from "@opencode-ai/sdk/v2/client";
+import { createOpencodeClient } from "@opencode-ai/sdk/v2/client";
 import type {
   Message,
   Part,
@@ -27,6 +27,16 @@ import { resetVbaRunBudgetForSession } from "../lib/vba-run-budget";
 import { isAzureRefusal, isAzureProviderActive } from "../lib/provider-detection";
 import { evaluateStall, STALL_TICK_MS } from "./stall-watchdog";
 import { applyForward, applyReverse } from "@/shared/lib/replacement";
+import { createCompatClient, type OpencodeClientLike } from "../lib/opencode-v2/compat-client";
+import {
+  basicAuthHeader,
+  generateServerPassword,
+  isPortInUse,
+  isServerReady,
+  protocolFromVersion,
+  serverEnv,
+  type ServerProtocol,
+} from "../lib/opencode-server-protocol";
 
 export interface OpencodeMessage {
   role: "user" | "assistant";
@@ -93,7 +103,7 @@ interface UseOpencodeChatResult {
 }
 
 /** Expose the module-level SDK client for use by completion hooks */
-export function getOpencodeClient(): OpencodeClient | null {
+export function getOpencodeClient(): OpencodeClientLike | null {
   return _client;
 }
 
@@ -134,7 +144,7 @@ export function setPendingVideoOutput(path: string | null) {
 }
 
 // ─── Module-level connection state (persists across mount/unmount) ───
-let _client: OpencodeClient | null = null;
+let _client: OpencodeClientLike | null = null;
 let _abort: AbortController | null = null;
 let _connectedFolder: string | undefined;
 // Active opencode `question.asked` request id awaiting a /reply (null when the
@@ -898,42 +908,52 @@ function probeFetch(url: string): Promise<Response> {
 }
 
 // ─── ensureOpencodeServer ───
-async function ensureOpencodeServer(cwd?: string): Promise<string> {
+
+/** A started opencode server MDium can connect to. */
+interface OpencodeServerHandle {
+  baseUrl: string;
+  protocol: ServerProtocol;
+  password: string;
+}
+
+/** Ports tried before giving up when the allocated ones are taken by other processes. */
+const MAX_PORT_ATTEMPTS = 5;
+
+/**
+ * The installed opencode's generation, from `opencode --version`. Decided
+ * before the server starts so that readiness is probed only on that
+ * generation's API (see opencode-server-protocol.ts).
+ */
+async function detectInstalledProtocol(): Promise<ServerProtocol> {
+  try {
+    const output = await invoke<string>("get_command_version", { name: "opencode" });
+    const protocol = protocolFromVersion(output);
+    console.log("[opencode] installed version:", output, "->", protocol);
+    return protocol;
+  } catch (e) {
+    console.warn("[opencode] could not read opencode --version, assuming 1.x:", e);
+    return "v1";
+  }
+}
+
+async function ensureOpencodeServer(cwd?: string): Promise<OpencodeServerHandle> {
   const store = useOpencodeServerStore.getState();
   const folderKey = cwd ?? "__default__";
 
   const existing = store.getServer(folderKey);
   if (existing) {
     const baseUrl = `http://127.0.0.1:${existing.port}`;
-    try {
-      const res = await probeFetch(`${baseUrl}/session`);
-      if (res.ok) {
-        console.log("[opencode] server already running on", baseUrl);
-        return baseUrl;
-      }
-      // Server responded but not OK — remove stale entry
-      console.warn("[opencode] stale server on", baseUrl, "status:", res.status);
-      await store.removeServer(folderKey);
-    } catch {
-      await store.removeServer(folderKey);
+    if (
+      existing.protocol &&
+      existing.password &&
+      (await isServerReady(baseUrl, existing.protocol, existing.password, probeFetch))
+    ) {
+      console.log("[opencode] server already running on", baseUrl);
+      return { baseUrl, protocol: existing.protocol, password: existing.password };
     }
+    console.warn("[opencode] stale server entry on", baseUrl);
+    await store.removeServer(folderKey);
   }
-
-  // Check if the allocated port is already occupied (e.g., by a zombie server)
-  let port = store.allocatePort(folderKey);
-  try {
-    const probe = await probeFetch(`http://127.0.0.1:${port}/session`);
-    if (probe.ok) {
-      // Port is already in use — remove the just-created entry and allocate a fresh one
-      console.warn("[opencode] port", port, "already occupied, reallocating...");
-      await store.removeServer(folderKey);
-      port = store.allocatePort(folderKey);
-    }
-  } catch {
-    // Port is free — good
-  }
-
-  const baseUrl = `http://127.0.0.1:${port}`;
 
   // The opencode CLI is required to launch the server. Without it, spawning via
   // `cmd /C opencode` would succeed but exit immediately, leaving the connect
@@ -946,34 +966,60 @@ async function ensureOpencodeServer(cwd?: string): Promise<string> {
   if (!opencodeOk) {
     throw new Error(i18n.t("opencodeNotFound", { ns: "common" }));
   }
+  const protocol = await detectInstalledProtocol();
 
-  console.log("[opencode] starting server via Tauri... cwd:", cwd, "port:", port);
+  // Skip ports another process already listens on (e.g. a zombie server).
+  let port = store.allocatePort(folderKey);
+  for (let attempt = 1; attempt < MAX_PORT_ATTEMPTS; attempt++) {
+    if (!(await isPortInUse(`http://127.0.0.1:${port}`, probeFetch))) break;
+    console.warn("[opencode] port", port, "already occupied, reallocating...");
+    await store.removeServer(folderKey);
+    port = store.allocatePort(folderKey);
+  }
+
+  const baseUrl = `http://127.0.0.1:${port}`;
+  const password = generateServerPassword();
+
+  console.log("[opencode] starting server via Tauri... cwd:", cwd, "port:", port, "protocol:", protocol);
   try {
     const pid = await invoke<number>("spawn_background_process", {
       command: "opencode",
       args: ["serve", `--hostname=127.0.0.1`, `--port=${port}`],
       cwd: cwd ?? null,
+      env: serverEnv(password),
     });
     console.log("[opencode] spawned server pid:", pid);
-    store.registerServer(folderKey, port, pid);
+    store.registerServer(folderKey, port, pid, { protocol, password });
   } catch (e) {
     console.warn("[opencode] could not auto-start server:", e);
   }
 
   for (let i = 0; i < 20; i++) {
     await new Promise((r) => setTimeout(r, 500));
-    try {
-      const res = await probeFetch(`${baseUrl}/session`);
-      if (res.ok) {
-        console.log("[opencode] server started on", baseUrl, "cwd:", cwd);
-        return baseUrl;
-      }
-    } catch {
-      // keep waiting
+    if (await isServerReady(baseUrl, protocol, password, probeFetch)) {
+      console.log("[opencode] server started on", baseUrl, "cwd:", cwd);
+      return { baseUrl, protocol, password };
     }
   }
 
-  return baseUrl;
+  return { baseUrl, protocol, password };
+}
+
+/**
+ * A client for the server's generation: the 1.x SDK client for opencode 1.x,
+ * or the compat client that presents opencode 2.x through the same surface.
+ * Both authenticate with the password MDium started the server with.
+ */
+function createServerClient(server: OpencodeServerHandle): OpencodeClientLike {
+  const authorization = basicAuthHeader(server.password);
+  if (server.protocol === "v2") {
+    return createCompatClient({ baseUrl: server.baseUrl, authorization, fetch: opencodeFetch });
+  }
+  return createOpencodeClient({
+    baseUrl: server.baseUrl,
+    fetch: opencodeFetch,
+    headers: { authorization },
+  });
 }
 
 // ─── Module-level actions ───
@@ -1107,8 +1153,9 @@ export async function doConnect(folderPath?: string) {
       await ensureBuiltinFiles();
     }
 
-    const baseUrl = await ensureOpencodeServer(folderPath);
-    const client = createOpencodeClient({ baseUrl, fetch: opencodeFetch });
+    const server = await ensureOpencodeServer(folderPath);
+    const baseUrl = server.baseUrl;
+    const client = createServerClient(server);
     _client = client;
     _connectedFolder = folderPath;
 
