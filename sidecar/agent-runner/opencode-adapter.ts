@@ -6,6 +6,7 @@ import type { AgentEvent, AgentPermission, Availability } from "../../src/shared
 import type { AdapterSession, ProviderAdapter, SessionCallbacks, SessionOptions } from "./adapter";
 import { runCommand, type CommandRunner } from "./availability";
 import { startOpencodeServer } from "./opencode-server";
+import { createOpencodeV2Client } from "./opencode-v2-client";
 import { imageMimeType } from "./protocol";
 import {
   opencodeDecision,
@@ -67,6 +68,10 @@ type OpencodePromptPart = { type: "text"; text: string } | { type: "file"; mime:
  * - An unexpected exit after startup is not watched directly: the next failed request or lost
  *   event stream triggers dropServer, whose health check fails, so the next session restarts it.
  *
+ * opencode 2.x: the same server start and configuration work (2.x normalizes the 1.x-style config
+ * above); the generation is read from `opencode --version` and a 2.x server is reached through
+ * opencode-v2-client.ts, which presents it through the same client surface and events.
+ *
  * Remaining gaps (not closable from here): the user's global config and the system managed
  * config still load (their plugins and MCP servers run inside the server process, and their
  * `experimental.policies` are not inspected); session-level `env` is not applied because one
@@ -120,12 +125,15 @@ export interface OpencodeClientOptions {
   headers: { Authorization: string };
 }
 
+/** opencode server generation: 1.x serves its API at the root, 2.x under /api/. */
+export type OpencodeProtocol = "v1" | "v2";
+
 export interface OpencodeAdapterDeps {
   startServer?: () => Promise<OpencodeServerHandle>;
-  createClient?: (options: OpencodeClientOptions) => OpencodeClientLike;
+  createClient?: (options: OpencodeClientOptions, protocol: OpencodeProtocol) => OpencodeClientLike;
   run?: CommandRunner;
   /** Resolves true when the server at `url` still answers; used before closing a shared server. */
-  checkHealth?: (url: string, password: string) => Promise<boolean>;
+  checkHealth?: (url: string, password: string, protocol: OpencodeProtocol) => Promise<boolean>;
 }
 
 const HEALTH_TIMEOUT_MS = 3_000;
@@ -135,10 +143,10 @@ function basicAuth(password: string): string {
   return `Basic ${Buffer.from(`opencode:${password}`).toString("base64")}`;
 }
 
-/** GET /path of a server with a short timeout. */
-async function serverAnswers(url: string, password: string): Promise<boolean> {
+/** GET /path (1.x) or /api/info (2.x) of a server with a short timeout. */
+async function serverAnswers(url: string, password: string, protocol: OpencodeProtocol): Promise<boolean> {
   try {
-    const response = await fetch(`${url.replace(/\/+$/, "")}/path`, {
+    const response = await fetch(`${url.replace(/\/+$/, "")}${protocol === "v2" ? "/api/info" : "/path"}`, {
       headers: { Authorization: basicAuth(password) },
       signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS),
     });
@@ -197,6 +205,12 @@ function parseModel(model: string): { providerID: string; modelID: string } | un
 
 function parseVersion(text: string): string | undefined {
   return text.match(/\bv?(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)/)?.[1];
+}
+
+/** Server generation for an `opencode --version` version; unknown versions are treated as 1.x. */
+export function protocolForVersion(version: string | undefined): OpencodeProtocol {
+  const major = version ? Number(version.split(".")[0]) : NaN;
+  return major >= 2 ? "v2" : "v1";
 }
 
 type RawEvent = { type?: string; properties?: Record<string, unknown> };
@@ -558,27 +572,44 @@ function sessionPaths(directory: string, reported: { directory?: string; worktre
 export class OpencodeAdapter implements ProviderAdapter {
   private readonly agents: OpencodeAgentNames;
   private readonly startServer: () => Promise<OpencodeServerHandle>;
-  private readonly createClient: (options: OpencodeClientOptions) => OpencodeClientLike;
+  private readonly createClient: (options: OpencodeClientOptions, protocol: OpencodeProtocol) => OpencodeClientLike;
   private readonly run: CommandRunner;
-  private readonly checkHealth: (url: string, password: string) => Promise<boolean>;
+  private readonly checkHealth: (url: string, password: string, protocol: OpencodeProtocol) => Promise<boolean>;
   private server: Promise<OpencodeServerHandle> | undefined;
+  /** Generation of the installed opencode, read once from `opencode --version`. */
+  private protocol: Promise<OpencodeProtocol> | undefined;
 
   constructor(deps: OpencodeAdapterDeps = {}) {
     const suffix = randomBytes(6).toString("hex");
     this.agents = { readOnly: `mdium-read-only-${suffix}`, guarded: `mdium-guarded-${suffix}`, open: `mdium-open-${suffix}` };
     const config = opencodeServerConfig(this.agents);
     this.startServer = deps.startServer ?? (() => startDedicatedServer(config));
-    this.createClient = deps.createClient ?? ((options) => createOpencodeClient(options) satisfies OpencodeClientLike);
+    this.createClient =
+      deps.createClient ??
+      ((options, protocol) =>
+        protocol === "v2" ? createOpencodeV2Client(options) : (createOpencodeClient(options) satisfies OpencodeClientLike));
     this.run = deps.run ?? runCommand;
     this.checkHealth = deps.checkHealth ?? serverAnswers;
   }
 
-  async probe(): Promise<Availability> {
+  private runVersion() {
     // The npm install is a .cmd shim on Windows, so run it through cmd.exe with constant arguments.
-    const result =
-      process.platform === "win32"
-        ? await this.run(process.env.ComSpec ?? "cmd.exe", ["/d", "/s", "/c", "opencode --version"])
-        : await this.run("opencode", ["--version"]);
+    return process.platform === "win32"
+      ? this.run(process.env.ComSpec ?? "cmd.exe", ["/d", "/s", "/c", "opencode --version"])
+      : this.run("opencode", ["--version"]);
+  }
+
+  /** The installed generation; a failed version check falls back to 1.x (the server start then reports it). */
+  private ensureProtocol(): Promise<OpencodeProtocol> {
+    this.protocol ??= this.runVersion().then(
+      (result) => protocolForVersion(result.error ? undefined : parseVersion(`${result.stdout}\n${result.stderr}`)),
+      () => "v1" as const,
+    );
+    return this.protocol;
+  }
+
+  async probe(): Promise<Availability> {
+    const result = await this.runVersion();
     if (result.error) return result.error.code === "ENOENT" ? { kind: "missing", detail: "opencode" } : { kind: "error", detail: "spawn" };
     // cmd.exe exits with 9009 and posix shells with 127 for an unknown command.
     if (result.status === 9009 || result.status === 127) return { kind: "missing", detail: "opencode" };
@@ -604,24 +635,28 @@ export class OpencodeAdapter implements ProviderAdapter {
    * After one session lost its connection, close and forget the shared server so the next
    * session restarts it, unless the server still answers (then only that session failed).
    */
-  private dropServer(server: Promise<OpencodeServerHandle>): void {
+  private dropServer(server: Promise<OpencodeServerHandle>, protocol: OpencodeProtocol): void {
     if (this.server !== server) return;
     void (async () => {
       const handle = await server;
-      if (await this.checkHealth(handle.url, handle.password)) return;
+      if (await this.checkHealth(handle.url, handle.password, protocol)) return;
       if (this.server === server) this.server = undefined;
       handle.close();
     })().catch(() => undefined);
   }
 
   async startSession(options: SessionOptions, callbacks: SessionCallbacks): Promise<AdapterSession> {
+    const protocol = await this.ensureProtocol();
     const server = this.ensureServer();
     const { url, password } = await server;
-    const client = this.createClient({
-      baseUrl: url,
-      directory: options.workingDirectory,
-      headers: { Authorization: basicAuth(password) },
-    });
+    const client = this.createClient(
+      {
+        baseUrl: url,
+        directory: options.workingDirectory,
+        headers: { Authorization: basicAuth(password) },
+      },
+      protocol,
+    );
     const scope = { directory: options.workingDirectory };
     // A thrown request means the server is unreachable (e.g. it crashed); an `error`
     // result is an HTTP-level failure of a live server.
@@ -630,7 +665,7 @@ export class OpencodeAdapter implements ProviderAdapter {
       try {
         result = await call();
       } catch (error) {
-        this.dropServer(server);
+        this.dropServer(server, protocol);
         throw new Error(`OPENCODE_FAILED: ${errorText(error)}`);
       }
       if (result.error) throw new Error(`OPENCODE_FAILED: ${errorText(result.error)}`);
@@ -644,7 +679,7 @@ export class OpencodeAdapter implements ProviderAdapter {
       id = created.id;
     }
     return new OpencodeSession(client, id, agentFor(this.agents, options.permission, options.guarded), paths, options, callbacks, () =>
-      this.dropServer(server),
+      this.dropServer(server, protocol),
     );
   }
 

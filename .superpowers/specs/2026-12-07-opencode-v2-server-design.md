@@ -309,8 +309,25 @@ part の `sessionID`・`messageID` には 2.x の値をそのまま入れる。`
 
 ### PR 3: ワークフローの opencode アダプタ
 
-- `sidecar/agent-runner/opencode-adapter.ts` は SDK の `createOpencodeServer` でサーバを起動し、`OPENCODE_CONFIG_CONTENT` で設定を固めている。2.x でこの環境変数と起動方法が使えるかを確かめ、PR 1 の互換層（または同等の層）を agent-runner でも使う
-- 権限要求への応答（`permission.asked` → `permission.reply`）が 2.x の形に変わる
+実機（2.4.5、作業用フォルダの設定ディレクトリ）で確かめたこと:
+
+- アダプタの起動方法（`opencode serve`、`OPENCODE_CONFIG_CONTENT`、`OPENCODE_DISABLE_PROJECT_CONFIG`、`OPENCODE_SERVER_PASSWORD`）は 2.x でもそのまま使える。`listening on <url>` の行も出る
+- 1.x 形式の設定（`agent` / `permission` / `bash`）は 2.x が `agents` / `permissions` のルール列 / `shell` に読み替える。`formatter: false` と `lsp: false` も残る。ルールは既定・全体・エージェントの順に並び、エージェントのルールが最後に来る
+- セッションは作成時にフォルダ（`location`）へ結び付く。要求ごとの `directory` はない
+- イベントの最初は `server.connected` で、`@opencode/client` の購読もそれを渡す（アダプタは最初のイベントでプロンプトを送る）
+- 権限要求 `permission.asked` は `action` / `resources` / 一部 `metadata` / `source.id`（ツール呼び出し ID）を持つ。返信は `POST /api/session/{sessionID}/permission/{requestID}/reply {decision}`
+  - shell: `resources` はコマンドを分割したもので、全文がない → ツール呼び出しの入力（`session.tool.called` の `input.command`）から取る
+  - read: パスはツールに渡したまま（セッションのフォルダ基準の相対）
+  - write / edit: どちらも `edit`。`metadata.files[].file`
+  - external_directory: `C:/Windows/*` のようなグロブ → 末尾の `/*` を外す
+  - glob / grep: `resources` はパターン、`metadata.root` が対象フォルダ（1.x の `path`）、grep は `include`
+- サブエージェントのセッションは `session.created` の `parentID` で分かる
+
+実装:
+
+- アダプタは `opencode --version` で世代を決め、2.x なら `opencode-v2-client.ts`（アダプタのクライアント面を 2.x で実装）を使う。健全性確認は `/api/info`
+- イベントは PR 1 の変換に加えて、ステップ開始時の `message.updated`、テキストの `delta`、`session.created`（親子）、1.18 形の `permission.asked` を出す
+- 画像は `file://` を読んでデータ URI で送る。エージェントとモデルはセッションごとに切り替える
 
 ---
 

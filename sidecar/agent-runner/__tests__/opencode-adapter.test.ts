@@ -117,7 +117,7 @@ describe("OpencodeAdapter", () => {
     const { adapter, fake, createClient } = setup();
     const events: AgentEvent[] = [];
     const session = await adapter.startSession({ ...baseOptions, model: "anthropic/claude-x" }, callbacks(events));
-    expect(createClient).toHaveBeenCalledWith(expect.objectContaining({ baseUrl: "http://127.0.0.1:1", directory: "C:/work" }));
+    expect(createClient).toHaveBeenCalledWith(expect.objectContaining({ baseUrl: "http://127.0.0.1:1", directory: "C:/work" }), "v1");
     expect(fake.client.session.create).toHaveBeenCalledWith({ title: "MDium workflow", directory: "C:/work" });
     expect(session.nativeSessionId()).toBe("ses_1");
 
@@ -372,7 +372,7 @@ describe("OpencodeAdapter", () => {
       baseUrl: "http://127.0.0.1:1",
       directory: "C:/work",
       headers: { Authorization: expected },
-    });
+    }, "v1");
   });
 
   it("resumes an existing session without creating one", async () => {
@@ -549,7 +549,7 @@ describe("OpencodeAdapter hardening", () => {
     checkHealth.mockResolvedValue(true);
     fake.client.session.create.mockRejectedValueOnce(new TypeError("fetch failed"));
     await expect(adapter.startSession(baseOptions, callbacks([]))).rejects.toThrow("OPENCODE_FAILED: fetch failed");
-    await vi.waitFor(() => expect(checkHealth).toHaveBeenCalledWith("http://127.0.0.1:1", "pw"));
+    await vi.waitFor(() => expect(checkHealth).toHaveBeenCalledWith("http://127.0.0.1:1", "pw", "v1"));
     await adapter.startSession(baseOptions, callbacks([]));
     expect(server.close).not.toHaveBeenCalled();
     expect(startServer).toHaveBeenCalledTimes(1);
