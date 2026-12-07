@@ -170,6 +170,37 @@ pub fn check_command_exists(name: String) -> bool {
     }
 }
 
+/// Run `<name> --version` and return its trimmed standard output.
+///
+/// On Windows the command goes through `cmd /C` so npm shims (`.cmd`) resolve
+/// the same way they do for `spawn_background_process`.
+#[tauri::command]
+pub fn get_command_version(name: String) -> Result<String, String> {
+    #[cfg(target_os = "windows")]
+    let output = {
+        let mut cmd = Command::new("cmd");
+        cmd.arg("/C").arg(&name).arg("--version");
+        cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
+        cmd.stdin(std::process::Stdio::null());
+        cmd.output()
+    };
+    #[cfg(not(target_os = "windows"))]
+    let output = Command::new(&name)
+        .arg("--version")
+        .stdin(std::process::Stdio::null())
+        .output();
+
+    let output = output.map_err(|e| format!("Failed to run {} --version: {}", name, e))?;
+    if !output.status.success() {
+        return Err(format!(
+            "{} --version failed: {}",
+            name,
+            String::from_utf8_lossy(&output.stderr).trim()
+        ));
+    }
+    Ok(String::from_utf8_lossy(&output.stdout).trim().to_string())
+}
+
 #[tauri::command]
 pub fn install_npm_package(name: String) -> Result<(), String> {
     let npm = if cfg!(target_os = "windows") { "npm.cmd" } else { "npm" };
@@ -188,7 +219,12 @@ pub fn install_npm_package(name: String) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub fn spawn_background_process(command: String, args: Vec<String>, cwd: Option<String>) -> Result<u32, String> {
+pub fn spawn_background_process(
+    command: String,
+    args: Vec<String>,
+    cwd: Option<String>,
+    env: Option<HashMap<String, String>>,
+) -> Result<u32, String> {
     let is_unc = cwd.as_ref().map_or(false, |d| d.starts_with("\\\\"));
 
     #[cfg(target_os = "windows")]
@@ -223,6 +259,11 @@ pub fn spawn_background_process(command: String, args: Vec<String>, cwd: Option<
         if !is_unc {
             cmd.current_dir(dir);
         }
+    }
+    // Extra environment variables for the child only (e.g. the opencode server
+    // password); the parent's environment is inherited and left unchanged.
+    if let Some(vars) = &env {
+        cmd.envs(vars);
     }
     cmd.stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())

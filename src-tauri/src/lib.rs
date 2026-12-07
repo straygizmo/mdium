@@ -283,6 +283,7 @@ pub fn run() {
             commands::pty::resize_pty,
             commands::pty::kill_pty,
             commands::pty::check_command_exists,
+            commands::pty::get_command_version,
             commands::pty::install_npm_package,
             commands::pty::install_claude_code,
             commands::pty::spawn_background_process,

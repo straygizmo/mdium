@@ -1,0 +1,109 @@
+{
+  "sessionID": "ses_db1d21337ffemMiqk51Zm3nr0c",
+  "events": [
+    {
+      "id": "evt_24e2deccb001Nu24cmVpt2E6Ce",
+      "created": 1796607962315,
+      "type": "session.created",
+      "data": {
+        "sessionID": "ses_db1d21337ffemMiqk51Zm3nr0c",
+        "slug": "happy-pixel",
+        "version": "2.4.5",
+        "projectID": "79aed659378e89061abd048e714286ce7777af58",
+        "location": "<path>",
+        "subpath": "",
+        "title": "error"
+      }
+    },
+    {
+      "id": "evt_24e2decce0017iGuXcMte0Czkv",
+      "created": 1796607962318,
+      "type": "session.model.selected",
+      "data": {
+        "sessionID": "ses_db1d21337ffemMiqk51Zm3nr0c",
+        "model": {
+          "id": "no-such-model",
+          "providerID": "openai"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2decd2001F9Z748m09B9Gvz",
+      "created": 1796607962322,
+      "type": "session.inbox.enqueued",
+      "data": {
+        "inboxID": "msg_24e2decd1001ae5fZQRIUxAqCc",
+        "sessionID": "ses_db1d21337ffemMiqk51Zm3nr0c",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "hi"
+          },
+          "delivery": "steer"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2decd40011o2O6R1NtxzHK9",
+      "created": 1796607962324,
+      "type": "session.execution.started",
+      "data": {
+        "sessionID": "ses_db1d21337ffemMiqk51Zm3nr0c"
+      }
+    },
+    {
+      "id": "evt_24e2decdb001hBSDY46pBtL7DK",
+      "created": 1796607962331,
+      "type": "session.inbox.delivered",
+      "data": {
+        "sessionID": "ses_db1d21337ffemMiqk51Zm3nr0c",
+        "inboxID": "msg_24e2decd1001ae5fZQRIUxAqCc"
+      }
+    },
+    {
+      "id": "evt_24e2dece1001q9Tnj9veBU5Ii6",
+      "created": 1796607962337,
+      "type": "session.execution.failed",
+      "data": {
+        "sessionID": "ses_db1d21337ffemMiqk51Zm3nr0c",
+        "error": {
+          "type": "provider.no-route",
+          "message": "Model unavailable: openai/no-such-model"
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "id": "msg_24e2decce0017iGuXcMte0Czkv",
+      "time": {
+        "created": 1796607962318
+      },
+      "type": "model-switched",
+      "model": {
+        "id": "no-such-model",
+        "providerID": "openai"
+      }
+    },
+    {
+      "id": "msg_24e2decd1001ae5fZQRIUxAqCc",
+      "time": {
+        "created": 1796607962331
+      },
+      "text": "hi",
+      "type": "user"
+    },
+    {
+      "id": "msg_24e2dece1001q9Tnj9veBU5Ii6",
+      "time": {
+        "created": 1796607962337
+      },
+      "type": "idle",
+      "outcome": "failed",
+      "error": {
+        "type": "provider.no-route",
+        "message": "Model unavailable: openai/no-such-model"
+      }
+    }
+  ]
+}

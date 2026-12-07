@@ -1,0 +1,365 @@
+{
+  "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+  "events": [
+    {
+      "id": "evt_24e2db730001hv9GrlstKRdtV7",
+      "created": 1796607948592,
+      "type": "session.created",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "slug": "crisp-panda",
+        "version": "2.4.5",
+        "projectID": "79aed659378e89061abd048e714286ce7777af58",
+        "location": "<path>",
+        "subpath": "",
+        "title": "question-cancel"
+      }
+    },
+    {
+      "id": "evt_24e2db737001ArRlSz6O920uzi",
+      "created": 1796607948599,
+      "type": "session.inbox.enqueued",
+      "data": {
+        "inboxID": "msg_24e2db736001Fmhc0n3u49A418",
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "Use your question tool to ask me whether I prefer cats or dogs. Wait for my answer."
+          },
+          "delivery": "steer"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2db738001EH2abO56pY43X9",
+      "created": 1796607948600,
+      "type": "session.execution.started",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a"
+      }
+    },
+    {
+      "id": "evt_24e2db73e0012J5C9wzf2jIO54",
+      "created": 1796607948606,
+      "type": "session.inbox.delivered",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "inboxID": "msg_24e2db736001Fmhc0n3u49A418"
+      }
+    },
+    {
+      "id": "evt_24e2dbfe7001Zh9FJVfZ544OUW",
+      "created": 1796607950823,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF",
+        "started": 1796607948613
+      }
+    },
+    {
+      "id": "evt_24e2dbfe9001H6tf1yCPKodm4g",
+      "created": 1796607950825,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF"
+      }
+    },
+    {
+      "id": "evt_24e2dbfea00122U5LeWNWPQ7tE",
+      "created": 1796607950826,
+      "type": "session.reasoning.started",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2dc168001ctMXIEVqiLnITL",
+      "created": 1796607951208,
+      "type": "session.reasoning.ended",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF",
+        "ordinal": 0,
+        "text": ""
+      }
+    },
+    {
+      "id": "evt_24e2dc380001v461ATUYW6O5q0",
+      "created": 1796607951744,
+      "type": "session.tool.input.started",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF",
+        "id": "call_423e52366a8381a30d1c77a0",
+        "name": "question"
+      }
+    },
+    {
+      "id": "evt_24e2dc381001EDV7JRpSWbsz3i",
+      "created": 1796607951745,
+      "type": "session.tool.input.ended",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF",
+        "id": "call_423e52366a8381a30d1c77a0",
+        "text": "{\"questions\": [{\"question\": \"Do you prefer cats or dogs?\", \"header\": \"Cats or Dogs?\", \"options\": [{\"label\": \"Cats\", \"description\": \"You prefer cats\"}, {\"label\": \"Dogs\", \"description\": \"You prefer dogs\"}]}]}"
+      }
+    },
+    {
+      "id": "evt_24e2dc382001XvJLmmGEO8rGsZ",
+      "created": 1796607951746,
+      "type": "session.tool.called",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF",
+        "id": "call_423e52366a8381a30d1c77a0",
+        "input": {
+          "questions": [
+            {
+              "question": "Do you prefer cats or dogs?",
+              "header": "Cats or Dogs?",
+              "options": [
+                {
+                  "label": "Cats",
+                  "description": "You prefer cats"
+                },
+                {
+                  "label": "Dogs",
+                  "description": "You prefer dogs"
+                }
+              ]
+            }
+          ]
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2dc3840012a9xIyGe7Mvahi",
+      "created": 1796607951748,
+      "type": "form.created",
+      "data": {
+        "form": {
+          "id": "frm_24e2dc383001zIrFGSx69lOpig",
+          "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+          "title": "Questions",
+          "metadata": {
+            "kind": "question",
+            "tool": {
+              "messageID": "msg_24e2db741001uXuAMoqgZ8QhaF",
+              "id": "call_423e52366a8381a30d1c77a0"
+            }
+          },
+          "fields": [
+            {
+              "key": "q0",
+              "title": "Cats or Dogs?",
+              "description": "Do you prefer cats or dogs?",
+              "type": "string",
+              "options": [
+                {
+                  "value": "Cats",
+                  "label": "Cats",
+                  "description": "You prefer cats"
+                },
+                {
+                  "value": "Dogs",
+                  "label": "Dogs",
+                  "description": "You prefer dogs"
+                }
+              ],
+              "custom": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "evt_24e2dc387001PWvmDwG1q5YeVF",
+      "created": 1796607951751,
+      "type": "form.cancelled",
+      "data": {
+        "id": "frm_24e2dc383001zIrFGSx69lOpig",
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a"
+      }
+    },
+    {
+      "id": "evt_24e2dc3a7001pTzc2fKfxhZTbd",
+      "created": 1796607951783,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF"
+      }
+    },
+    {
+      "id": "evt_24e2dc3a80016fDMqiu027oyN4",
+      "created": 1796607951784,
+      "type": "session.tool.failed",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF",
+        "id": "call_423e52366a8381a30d1c77a0",
+        "error": {
+          "type": "aborted",
+          "message": "The user dismissed this question"
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2dc3a9001BUDwj68QYlzMdL",
+      "created": 1796607951785,
+      "type": "session.step.failed",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "assistantMessageID": "msg_24e2db741001uXuAMoqgZ8QhaF",
+        "error": {
+          "type": "aborted",
+          "message": "Step interrupted"
+        },
+        "tokens": {
+          "input": 6675,
+          "output": 94,
+          "reasoning": 40,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2dc3ab001jZR593mKxlhCfr",
+      "created": 1796607951787,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "cost": 0,
+        "tokens": {
+          "input": 6675,
+          "output": 94,
+          "reasoning": 40,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2dc3ac0010GfJAsj2VyzzLo",
+      "created": 1796607951788,
+      "type": "session.execution.interrupted",
+      "data": {
+        "sessionID": "ses_db1d248d2ffeg6hqHO9sO6ot2a",
+        "reason": "user"
+      }
+    }
+  ],
+  "history": [
+    {
+      "id": "msg_24e2db736001Fmhc0n3u49A418",
+      "time": {
+        "created": 1796607948606
+      },
+      "text": "Use your question tool to ask me whether I prefer cats or dogs. Wait for my answer.",
+      "type": "user"
+    },
+    {
+      "id": "msg_24e2db741001uXuAMoqgZ8QhaF",
+      "time": {
+        "created": 1796607948613,
+        "firstToken": 1796607950825,
+        "streamed": 1796607951783,
+        "completed": 1796607951785
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "time": {
+            "created": 1796607950826,
+            "completed": 1796607951208
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_423e52366a8381a30d1c77a0",
+          "name": "question",
+          "executed": false,
+          "state": {
+            "status": "error",
+            "input": {
+              "questions": [
+                {
+                  "question": "Do you prefer cats or dogs?",
+                  "header": "Cats or Dogs?",
+                  "options": [
+                    {
+                      "label": "Cats",
+                      "description": "You prefer cats"
+                    },
+                    {
+                      "label": "Dogs",
+                      "description": "You prefer dogs"
+                    }
+                  ]
+                }
+              ]
+            },
+            "error": {
+              "type": "aborted",
+              "message": "The user dismissed this question"
+            }
+          },
+          "time": {
+            "created": 1796607951744,
+            "ran": 1796607951746,
+            "completed": 1796607951784
+          }
+        }
+      ],
+      "finish": "error",
+      "cost": 0,
+      "tokens": {
+        "input": 6675,
+        "output": 94,
+        "reasoning": 40,
+        "cache": {
+          "read": 1152,
+          "write": 0
+        }
+      },
+      "error": {
+        "type": "aborted",
+        "message": "Step interrupted"
+      }
+    },
+    {
+      "id": "msg_24e2dc3ac0010GfJAsj2VyzzLo",
+      "time": {
+        "created": 1796607951788
+      },
+      "type": "idle",
+      "outcome": "interrupted"
+    }
+  ]
+}

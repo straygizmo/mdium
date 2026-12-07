@@ -1,0 +1,212 @@
+{
+  "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+  "events": [
+    {
+      "id": "evt_24e2de22b0017zL5q0BFIOI8CO",
+      "created": 1796607959595,
+      "type": "session.created",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "slug": "cosmic-otter",
+        "version": "2.4.5",
+        "projectID": "79aed659378e89061abd048e714286ce7777af58",
+        "location": "<path>",
+        "subpath": "",
+        "title": "interrupt"
+      }
+    },
+    {
+      "id": "evt_24e2de232001BRHWJb7OB0Y4gB",
+      "created": 1796607959602,
+      "type": "session.inbox.enqueued",
+      "data": {
+        "inboxID": "msg_24e2de231001BP4121n9ohZvzT",
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "Write a 1500 word essay about mountains."
+          },
+          "delivery": "steer"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2de234001qeOa2ZtPrnCh1y",
+      "created": 1796607959604,
+      "type": "session.execution.started",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO"
+      }
+    },
+    {
+      "id": "evt_24e2de23d001CRbQtWP1VjIkz1",
+      "created": 1796607959613,
+      "type": "session.inbox.delivered",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "inboxID": "msg_24e2de231001BP4121n9ohZvzT"
+      }
+    },
+    {
+      "id": "evt_24e2de887001TsEZgl5x2Gb0S3",
+      "created": 1796607961223,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2de240001f3jW2jrBR27B4j",
+        "started": 1796607959622
+      }
+    },
+    {
+      "id": "evt_24e2de88a001Pk7C9XH47xn8AY",
+      "created": 1796607961226,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "assistantMessageID": "msg_24e2de240001f3jW2jrBR27B4j"
+      }
+    },
+    {
+      "id": "evt_24e2de88b0019YpZuPPrYlR5mu",
+      "created": 1796607961227,
+      "type": "session.reasoning.started",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "assistantMessageID": "msg_24e2de240001f3jW2jrBR27B4j",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2deab1001ITTffEFPvvfQp1",
+      "created": 1796607961777,
+      "type": "session.reasoning.ended",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "assistantMessageID": "msg_24e2de240001f3jW2jrBR27B4j",
+        "ordinal": 0,
+        "text": ""
+      }
+    },
+    {
+      "id": "evt_24e2deab3001w2lMbJhLEHylPC",
+      "created": 1796607961779,
+      "type": "session.text.started",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "assistantMessageID": "msg_24e2de240001f3jW2jrBR27B4j",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2deab7001qFRB1bZ0aAzTQN",
+      "created": 1796607961783,
+      "type": "session.text.delta",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "assistantMessageID": "msg_24e2de240001f3jW2jrBR27B4j",
+        "ordinal": 0,
+        "delta": "#"
+      }
+    },
+    {
+      "id": "evt_24e2deab7002ayoYPgzX9AK2V8",
+      "created": 1796607961783,
+      "type": "session.text.ended",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "assistantMessageID": "msg_24e2de240001f3jW2jrBR27B4j",
+        "ordinal": 0,
+        "text": "#"
+      }
+    },
+    {
+      "id": "evt_24e2deab8001OoT48q663hb4fL",
+      "created": 1796607961784,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "assistantMessageID": "msg_24e2de240001f3jW2jrBR27B4j"
+      }
+    },
+    {
+      "id": "evt_24e2deab8002YgfcQ5OE1wsfxg",
+      "created": 1796607961784,
+      "type": "session.step.failed",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "assistantMessageID": "msg_24e2de240001f3jW2jrBR27B4j",
+        "error": {
+          "type": "aborted",
+          "message": "Step interrupted"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2deab9001W90zTI2QSkWFLl",
+      "created": 1796607961785,
+      "type": "session.execution.interrupted",
+      "data": {
+        "sessionID": "ses_db1d21dd9ffeNHBnh8Z0eW1yVO",
+        "reason": "user"
+      }
+    }
+  ],
+  "history": [
+    {
+      "id": "msg_24e2de231001BP4121n9ohZvzT",
+      "time": {
+        "created": 1796607959613
+      },
+      "text": "Write a 1500 word essay about mountains.",
+      "type": "user"
+    },
+    {
+      "id": "msg_24e2de240001f3jW2jrBR27B4j",
+      "time": {
+        "created": 1796607959622,
+        "firstToken": 1796607961226,
+        "streamed": 1796607961784,
+        "completed": 1796607961784
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "time": {
+            "created": 1796607961227,
+            "completed": 1796607961777
+          }
+        },
+        {
+          "type": "text",
+          "text": "#"
+        }
+      ],
+      "finish": "error",
+      "error": {
+        "type": "aborted",
+        "message": "Step interrupted"
+      }
+    },
+    {
+      "id": "msg_24e2deab9001W90zTI2QSkWFLl",
+      "time": {
+        "created": 1796607961785
+      },
+      "type": "idle",
+      "outcome": "interrupted"
+    }
+  ]
+}

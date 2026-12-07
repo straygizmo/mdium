@@ -1,0 +1,213 @@
+{
+  "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+  "events": [
+    {
+      "id": "evt_24e2d82d0001Poe6ojOSLZ0u6t",
+      "created": 1796607935184,
+      "type": "session.created",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "slug": "jolly-meadow",
+        "version": "2.4.5",
+        "projectID": "79aed659378e89061abd048e714286ce7777af58",
+        "location": "<path>",
+        "subpath": "",
+        "title": "text"
+      }
+    },
+    {
+      "id": "evt_24e2d82de001brF5v4z9cqzTWN",
+      "created": 1796607935198,
+      "type": "session.inbox.enqueued",
+      "data": {
+        "inboxID": "msg_24e2d82dc001R8gxBzVfJuBwFy",
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "Reply with exactly: Hello from opencode two."
+          },
+          "delivery": "steer"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2d82e2001FuVA8WpVjpHbBr",
+      "created": 1796607935202,
+      "type": "session.execution.started",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo"
+      }
+    },
+    {
+      "id": "evt_24e2d82ec001rTbCb3CWtOmVCE",
+      "created": 1796607935212,
+      "type": "session.inbox.delivered",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "inboxID": "msg_24e2d82dc001R8gxBzVfJuBwFy"
+      }
+    },
+    {
+      "id": "evt_24e2d8aae001Hc0wVNQwz29opQ",
+      "created": 1796607937198,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2d82f1001TZ5cct3uqzoF7g",
+        "started": 1796607935222
+      }
+    },
+    {
+      "id": "evt_24e2d8ab1001lcC4HvJGbg9nXj",
+      "created": 1796607937201,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "assistantMessageID": "msg_24e2d82f1001TZ5cct3uqzoF7g"
+      }
+    },
+    {
+      "id": "evt_24e2d8ab40015cO3aTb3s1fsEF",
+      "created": 1796607937204,
+      "type": "session.text.started",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "assistantMessageID": "msg_24e2d82f1001TZ5cct3uqzoF7g",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2d8ab5001Zxgmu5QZuV51Zz",
+      "created": 1796607937205,
+      "type": "session.text.delta",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "assistantMessageID": "msg_24e2d82f1001TZ5cct3uqzoF7g",
+        "ordinal": 0,
+        "delta": "Hello from opencode two."
+      }
+    },
+    {
+      "id": "evt_24e2d8ab5002kjt6MWxJnDGeun",
+      "created": 1796607937205,
+      "type": "session.text.ended",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "assistantMessageID": "msg_24e2d82f1001TZ5cct3uqzoF7g",
+        "ordinal": 0,
+        "text": "Hello from opencode two."
+      }
+    },
+    {
+      "id": "evt_24e2d8ae3001iXEZjJ7wpzBx4v",
+      "created": 1796607937251,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "assistantMessageID": "msg_24e2d82f1001TZ5cct3uqzoF7g"
+      }
+    },
+    {
+      "id": "evt_24e2d8ae40010w5ABPX1SG8cHc",
+      "created": 1796607937252,
+      "type": "session.step.ended",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "assistantMessageID": "msg_24e2d82f1001TZ5cct3uqzoF7g",
+        "finish": "stop",
+        "tokens": {
+          "input": 6666,
+          "output": 8,
+          "reasoning": 0,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2d8ae5001q7UGyqBXA65Cst",
+      "created": 1796607937253,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo",
+        "cost": 0,
+        "tokens": {
+          "input": 6666,
+          "output": 8,
+          "reasoning": 0,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2d8ae80014DoL50U1By0L6c",
+      "created": 1796607937256,
+      "type": "session.execution.succeeded",
+      "data": {
+        "sessionID": "ses_db1d27d34ffeY1Bu5Zy3IatCXo"
+      }
+    }
+  ],
+  "history": [
+    {
+      "id": "msg_24e2d82dc001R8gxBzVfJuBwFy",
+      "time": {
+        "created": 1796607935212
+      },
+      "text": "Reply with exactly: Hello from opencode two.",
+      "type": "user"
+    },
+    {
+      "id": "msg_24e2d82f1001TZ5cct3uqzoF7g",
+      "time": {
+        "created": 1796607935222,
+        "firstToken": 1796607937201,
+        "streamed": 1796607937251,
+        "completed": 1796607937252
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Hello from opencode two."
+        }
+      ],
+      "finish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 6666,
+        "output": 8,
+        "reasoning": 0,
+        "cache": {
+          "read": 1152,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e2d8ae80014DoL50U1By0L6c",
+      "time": {
+        "created": 1796607937256
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

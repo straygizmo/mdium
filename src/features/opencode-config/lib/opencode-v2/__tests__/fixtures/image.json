@@ -1,0 +1,262 @@
+{
+  "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+  "events": [
+    {
+      "id": "evt_24e2deee4001Zb8FnXriyTLfEk",
+      "created": 1796607962852,
+      "type": "session.created",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "slug": "silent-circuit",
+        "version": "2.4.5",
+        "projectID": "79aed659378e89061abd048e714286ce7777af58",
+        "location": "<path>",
+        "subpath": "",
+        "title": "image"
+      }
+    },
+    {
+      "id": "evt_24e2def00001gD22ehuaAV2M2n",
+      "created": 1796607962880,
+      "type": "session.inbox.enqueued",
+      "data": {
+        "inboxID": "msg_24e2deeeb001s1xwceLu4DkLAT",
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "What is in this image? One word.",
+            "files": [
+              {
+                "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+                "mime": "image/png",
+                "source": {
+                  "type": "inline"
+                },
+                "name": "dot.png"
+              }
+            ]
+          },
+          "delivery": "steer"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2def02001XE021LOMZgUEd9",
+      "created": 1796607962882,
+      "type": "session.execution.started",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti"
+      }
+    },
+    {
+      "id": "evt_24e2def0b001OF6Sk5UtyscRuN",
+      "created": 1796607962891,
+      "type": "session.inbox.delivered",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "inboxID": "msg_24e2deeeb001s1xwceLu4DkLAT"
+      }
+    },
+    {
+      "id": "evt_24e2df647001lpfmEb03lPIsGj",
+      "created": 1796607964743,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2def10001UANTGrJKcdUYpq",
+        "started": 1796607962899
+      }
+    },
+    {
+      "id": "evt_24e2df648001kq9nyoy6pjcN4x",
+      "created": 1796607964744,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "assistantMessageID": "msg_24e2def10001UANTGrJKcdUYpq"
+      }
+    },
+    {
+      "id": "evt_24e2df649001NwsP29y7V6yQCc",
+      "created": 1796607964745,
+      "type": "session.reasoning.started",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "assistantMessageID": "msg_24e2def10001UANTGrJKcdUYpq",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2df7fe001lViZpQ7pM5GjU9",
+      "created": 1796607965182,
+      "type": "session.reasoning.ended",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "assistantMessageID": "msg_24e2def10001UANTGrJKcdUYpq",
+        "ordinal": 0,
+        "text": ""
+      }
+    },
+    {
+      "id": "evt_24e2df801001HeeDEXWA0IM1EM",
+      "created": 1796607965185,
+      "type": "session.text.started",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "assistantMessageID": "msg_24e2def10001UANTGrJKcdUYpq",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2df803001F35UP2GLK6bRZe",
+      "created": 1796607965187,
+      "type": "session.text.delta",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "assistantMessageID": "msg_24e2def10001UANTGrJKcdUYpq",
+        "ordinal": 0,
+        "delta": "Pink"
+      }
+    },
+    {
+      "id": "evt_24e2df803002RTwO56GDLmjoKe",
+      "created": 1796607965187,
+      "type": "session.text.ended",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "assistantMessageID": "msg_24e2def10001UANTGrJKcdUYpq",
+        "ordinal": 0,
+        "text": "Pink"
+      }
+    },
+    {
+      "id": "evt_24e2df82b001H3lIZeb9uId2J7",
+      "created": 1796607965227,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "assistantMessageID": "msg_24e2def10001UANTGrJKcdUYpq"
+      }
+    },
+    {
+      "id": "evt_24e2df82c001T7hDUUvsqZBDXK",
+      "created": 1796607965228,
+      "type": "session.step.ended",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "assistantMessageID": "msg_24e2def10001UANTGrJKcdUYpq",
+        "finish": "stop",
+        "tokens": {
+          "input": 6849,
+          "output": 4,
+          "reasoning": 82,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2df82d00109qQuGffv4fTNv",
+      "created": 1796607965229,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti",
+        "cost": 0,
+        "tokens": {
+          "input": 6849,
+          "output": 4,
+          "reasoning": 82,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2df82f001xFUWBFF23ZQlPj",
+      "created": 1796607965231,
+      "type": "session.execution.succeeded",
+      "data": {
+        "sessionID": "ses_db1d2111effeVy5jBXBwQtEkti"
+      }
+    }
+  ],
+  "history": [
+    {
+      "id": "msg_24e2deeeb001s1xwceLu4DkLAT",
+      "time": {
+        "created": 1796607962891
+      },
+      "text": "What is in this image? One word.",
+      "files": [
+        {
+          "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "mime": "image/png",
+          "source": {
+            "type": "inline"
+          },
+          "name": "dot.png"
+        }
+      ],
+      "type": "user"
+    },
+    {
+      "id": "msg_24e2def10001UANTGrJKcdUYpq",
+      "time": {
+        "created": 1796607962899,
+        "firstToken": 1796607964744,
+        "streamed": 1796607965227,
+        "completed": 1796607965228
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "time": {
+            "created": 1796607964745,
+            "completed": 1796607965182
+          }
+        },
+        {
+          "type": "text",
+          "text": "Pink"
+        }
+      ],
+      "finish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 6849,
+        "output": 4,
+        "reasoning": 82,
+        "cache": {
+          "read": 1152,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e2df82f001xFUWBFF23ZQlPj",
+      "time": {
+        "created": 1796607965231
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

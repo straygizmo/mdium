@@ -1,0 +1,611 @@
+{
+  "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+  "events": [
+    {
+      "id": "evt_24e2d8cf500160062fU0lF2HWQ",
+      "created": 1796607937781,
+      "type": "session.created",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "slug": "neon-cactus",
+        "version": "2.4.5",
+        "projectID": "79aed659378e89061abd048e714286ce7777af58",
+        "location": "<path>",
+        "subpath": "",
+        "title": "tools"
+      }
+    },
+    {
+      "id": "evt_24e2d8cfb0017bApHbjlzGs2Up",
+      "created": 1796607937787,
+      "type": "session.inbox.enqueued",
+      "data": {
+        "inboxID": "msg_24e2d8cfa001I0rPlBIsIztl2v",
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "item": {
+          "type": "user",
+          "payload": {
+            "text": "Use the shell tool to run: echo hi . Then use the read tool to read the file missing-file.txt (it does not exist). Then reply with one word."
+          },
+          "delivery": "steer"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2d8cff001Nsd2rx03GOQ7AW",
+      "created": 1796607937791,
+      "type": "session.execution.started",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED"
+      }
+    },
+    {
+      "id": "evt_24e2d8d080013elZh15RTJgAik",
+      "created": 1796607937800,
+      "type": "session.inbox.delivered",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "inboxID": "msg_24e2d8cfa001I0rPlBIsIztl2v"
+      }
+    },
+    {
+      "id": "evt_24e2d93a3001Vb6iB25KvaQLH6",
+      "created": 1796607939491,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+        "started": 1796607937811
+      }
+    },
+    {
+      "id": "evt_24e2d93a50015SAWmutURIjcEu",
+      "created": 1796607939493,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq"
+      }
+    },
+    {
+      "id": "evt_24e2d93a5002idUOrghT0ut86O",
+      "created": 1796607939493,
+      "type": "session.reasoning.started",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2d9c38001i5U2i4P0GAfI2V",
+      "created": 1796607941689,
+      "type": "session.reasoning.ended",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+        "ordinal": 0,
+        "text": ""
+      }
+    },
+    {
+      "id": "evt_24e2d9c6d001vuJEcR57DrtDoN",
+      "created": 1796607941741,
+      "type": "session.tool.input.started",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+        "id": "call_21e046731ae6069503532b72",
+        "name": "shell"
+      }
+    },
+    {
+      "id": "evt_24e2d9c72001oZia1Iu5fJPRWp",
+      "created": 1796607941746,
+      "type": "session.tool.input.ended",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+        "id": "call_21e046731ae6069503532b72",
+        "text": "{\"command\": \"echo hi\"}"
+      }
+    },
+    {
+      "id": "evt_24e2d9c74001komXPQwUYDRyHe",
+      "created": 1796607941748,
+      "type": "session.tool.called",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+        "id": "call_21e046731ae6069503532b72",
+        "input": {
+          "command": "echo hi"
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2d9c86002UGZBDrAkcQ21r7",
+      "created": 1796607941766,
+      "type": "session.tool.progress",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+        "id": "call_21e046731ae6069503532b72",
+        "metadata": {
+          "shellID": "sh_24e2d9c77001i0px51LwUZb53p"
+        }
+      }
+    },
+    {
+      "id": "evt_24e2d9ca1001SZAOd5h0Sf01pd",
+      "created": 1796607941793,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq"
+      }
+    },
+    {
+      "id": "evt_24e2d9cb3001rjqxk701Nvfltg",
+      "created": 1796607941811,
+      "type": "session.tool.success",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+        "id": "call_21e046731ae6069503532b72",
+        "content": [
+          {
+            "type": "text",
+            "text": "hi\n"
+          }
+        ],
+        "metadata": {
+          "status": "completed",
+          "truncated": false,
+          "exit": 0
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2d9cb5001bkiXTooDmuJJF1",
+      "created": 1796607941813,
+      "type": "session.step.ended",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+        "finish": "tool-calls",
+        "tokens": {
+          "input": 6750,
+          "output": 39,
+          "reasoning": 278,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2d9cb6001Rqnd88LOELHX6u",
+      "created": 1796607941814,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "cost": 0,
+        "tokens": {
+          "input": 6750,
+          "output": 39,
+          "reasoning": 278,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2d9f9c001sNGQbtYAo0NUdU",
+      "created": 1796607942556,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2d9cc10017NmvVAnkCCzEFn",
+        "started": 1796607941829
+      }
+    },
+    {
+      "id": "evt_24e2d9f9e0010PfyvzkP6grwls",
+      "created": 1796607942558,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9cc10017NmvVAnkCCzEFn"
+      }
+    },
+    {
+      "id": "evt_24e2d9f9f001Sn3adeD5y1B13b",
+      "created": 1796607942559,
+      "type": "session.tool.input.started",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9cc10017NmvVAnkCCzEFn",
+        "id": "call_56bf26f45eb1916c8837cdb3",
+        "name": "read"
+      }
+    },
+    {
+      "id": "evt_24e2d9fa000101Yr1aqH1AvFjX",
+      "created": 1796607942560,
+      "type": "session.tool.input.ended",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9cc10017NmvVAnkCCzEFn",
+        "id": "call_56bf26f45eb1916c8837cdb3",
+        "text": "{\"path\": \"missing-file.txt\"}"
+      }
+    },
+    {
+      "id": "evt_24e2d9fa1001uQb6wNZzEtJvka",
+      "created": 1796607942561,
+      "type": "session.tool.called",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9cc10017NmvVAnkCCzEFn",
+        "id": "call_56bf26f45eb1916c8837cdb3",
+        "input": {
+          "path": "missing-file.txt"
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2d9fa4001ojIaD0wzIQm3y8",
+      "created": 1796607942564,
+      "type": "session.tool.failed",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9cc10017NmvVAnkCCzEFn",
+        "id": "call_56bf26f45eb1916c8837cdb3",
+        "error": {
+          "type": "tool.execution",
+          "message": "File not found: missing-file.txt"
+        },
+        "executed": false
+      }
+    },
+    {
+      "id": "evt_24e2d9fcc001iL4Vbxm6W1Ug7m",
+      "created": 1796607942604,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9cc10017NmvVAnkCCzEFn"
+      }
+    },
+    {
+      "id": "evt_24e2d9fcd001hZHkzKoLICWh2F",
+      "created": 1796607942605,
+      "type": "session.step.ended",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9cc10017NmvVAnkCCzEFn",
+        "finish": "tool-calls",
+        "tokens": {
+          "input": 7080,
+          "output": 40,
+          "reasoning": 0,
+          "cache": {
+            "read": 1152,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2d9fce001ZJQjA76ESFZ0LV",
+      "created": 1796607942606,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "cost": 0,
+        "tokens": {
+          "input": 13830,
+          "output": 79,
+          "reasoning": 278,
+          "cache": {
+            "read": 2304,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2da253001KmTe1pYF9aMn6R",
+      "created": 1796607943251,
+      "type": "session.step.started",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "agent": "build",
+        "model": {
+          "id": "subq-savant-1.4-free",
+          "providerID": "opencode"
+        },
+        "assistantMessageID": "msg_24e2d9fd5001Q86tU9l9gO5gp4",
+        "started": 1796607942616
+      }
+    },
+    {
+      "id": "evt_24e2da255001iPI2JcTNJI6njd",
+      "created": 1796607943253,
+      "type": "session.step.first-token",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9fd5001Q86tU9l9gO5gp4"
+      }
+    },
+    {
+      "id": "evt_24e2da256001927z7JjpcR75Aq",
+      "created": 1796607943254,
+      "type": "session.text.started",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9fd5001Q86tU9l9gO5gp4",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "evt_24e2da258001AGnmEJDQIgj7mY",
+      "created": 1796607943256,
+      "type": "session.text.delta",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9fd5001Q86tU9l9gO5gp4",
+        "ordinal": 0,
+        "delta": "hi"
+      }
+    },
+    {
+      "id": "evt_24e2da25800280lojc5F4XD2uC",
+      "created": 1796607943256,
+      "type": "session.text.ended",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9fd5001Q86tU9l9gO5gp4",
+        "ordinal": 0,
+        "text": "hi"
+      }
+    },
+    {
+      "id": "evt_24e2da27800186pa3bQWr3V5aD",
+      "created": 1796607943288,
+      "type": "session.step.streamed",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9fd5001Q86tU9l9gO5gp4"
+      }
+    },
+    {
+      "id": "evt_24e2da27a0016QnWrK47ZdnXMO",
+      "created": 1796607943290,
+      "type": "session.step.ended",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "assistantMessageID": "msg_24e2d9fd5001Q86tU9l9gO5gp4",
+        "finish": "stop",
+        "tokens": {
+          "input": 498,
+          "output": 3,
+          "reasoning": 0,
+          "cache": {
+            "read": 7808,
+            "write": 0
+          }
+        },
+        "cost": 0
+      }
+    },
+    {
+      "id": "evt_24e2da27b001zKZvM0MVodr7Eq",
+      "created": 1796607943292,
+      "type": "session.usage.updated",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED",
+        "cost": 0,
+        "tokens": {
+          "input": 14328,
+          "output": 82,
+          "reasoning": 278,
+          "cache": {
+            "read": 10112,
+            "write": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "evt_24e2da27f001hn28TMpYJvxoiZ",
+      "created": 1796607943295,
+      "type": "session.execution.succeeded",
+      "data": {
+        "sessionID": "ses_db1d2730fffetuZstS3LGPciED"
+      }
+    }
+  ],
+  "history": [
+    {
+      "id": "msg_24e2d8cfa001I0rPlBIsIztl2v",
+      "time": {
+        "created": 1796607937800
+      },
+      "text": "Use the shell tool to run: echo hi . Then use the read tool to read the file missing-file.txt (it does not exist). Then reply with one word.",
+      "type": "user"
+    },
+    {
+      "id": "msg_24e2d8d0d001AUuwp3O4m6BGTq",
+      "time": {
+        "created": 1796607937811,
+        "firstToken": 1796607939493,
+        "streamed": 1796607941793,
+        "completed": 1796607941813
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "time": {
+            "created": 1796607939493,
+            "completed": 1796607941689
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_21e046731ae6069503532b72",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "echo hi"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "hi\n"
+              }
+            ],
+            "metadata": {
+              "status": "completed",
+              "truncated": false,
+              "exit": 0
+            }
+          },
+          "time": {
+            "created": 1796607941741,
+            "ran": 1796607941748,
+            "completed": 1796607941811
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "cost": 0,
+      "tokens": {
+        "input": 6750,
+        "output": 39,
+        "reasoning": 278,
+        "cache": {
+          "read": 1152,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e2d9cc10017NmvVAnkCCzEFn",
+      "time": {
+        "created": 1796607941829,
+        "firstToken": 1796607942558,
+        "streamed": 1796607942604,
+        "completed": 1796607942605
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "call_56bf26f45eb1916c8837cdb3",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "error",
+            "input": {
+              "path": "missing-file.txt"
+            },
+            "error": {
+              "type": "tool.execution",
+              "message": "File not found: missing-file.txt"
+            }
+          },
+          "time": {
+            "created": 1796607942559,
+            "ran": 1796607942561,
+            "completed": 1796607942564
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "cost": 0,
+      "tokens": {
+        "input": 7080,
+        "output": 40,
+        "reasoning": 0,
+        "cache": {
+          "read": 1152,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e2d9fd5001Q86tU9l9gO5gp4",
+      "time": {
+        "created": 1796607942616,
+        "firstToken": 1796607943253,
+        "streamed": 1796607943288,
+        "completed": 1796607943290
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "subq-savant-1.4-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "hi"
+        }
+      ],
+      "finish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 498,
+        "output": 3,
+        "reasoning": 0,
+        "cache": {
+          "read": 7808,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_24e2da27f001hn28TMpYJvxoiZ",
+      "time": {
+        "created": 1796607943295
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}
