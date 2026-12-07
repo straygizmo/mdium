@@ -290,10 +290,22 @@ part の `sessionID`・`messageID` には 2.x の値をそのまま入れる。`
 
 ### PR 2: 組み込みツール・プラグイン
 
-- 1.x 用のツールファイル（`~/.config/opencode/tools/*.ts`）はそのまま残す（1.x では引き続きそちらが使われる）
-- 2.x 用に、同じツールを `Plugin.define` + `ctx.tool.transform` で登録するプラグインを `~/.config/opencode/plugins/mdium/` に置く。ツール本体のロジックは共通化し、入り口だけを 1.x / 2.x で分ける
-- 2.x が 1.x のツールファイルを読んで警告やエラーを出さないか、1.x が `plugins/` の 2.x プラグインを読もうとして失敗しないかを実機で確認する
-- 組み込みプラグイン（builtin-plugins.ts）も同様に調べる
+実機（2.4.5 と 1.18.32、作業用フォルダの設定ディレクトリ）で確かめたこと:
+
+- 2.x は `tools/*.ts`（1.x 形式のツール）を読まない。警告も出さない
+- 2.x は `<設定>/plugins/` の単一ファイルと、`package.json` の `main` を持つフォルダを読み込む。設定の `plugins` に書くパスはフォルダでなければならない
+- 1.x は `plugins/mdium/` のようなフォルダを無視する（エラーなし）。同じ設定ディレクトリで両世代が共存できる
+- 2.x のプラグインのツールは、既定では Code Mode（`execute`）の中からしか呼べない。`options.codemode: false` で 1.x と同じ直接のツールになる
+- 2.x はエージェントの `agents/*.md` の `tools:` を権限（allow/deny）に読み替える（`bash` は `shell`）。commands/ と skills/ もそのまま読む
+- 2.x は 1.x 形式の `opencode.json`（`plugin` や `tools` キー）があっても起動・再読み込みできる。ただし `plugin` 配列のプラグイン（superpowers など、1.x 形式）は 2.x では読まれない
+
+実装:
+
+- `~/.config/opencode/plugins/mdium/` に、`package.json`・`index.ts`（ローダー）・`plugin-shim.ts`・`tools/<各ツール>.ts` を置く
+- `tools/` の各ファイルは 1.x 用と同じソースで、`@opencode-ai/plugin` の import だけを `../plugin-shim.ts` に書き換える。シムは `tool()` と、ツールが使う zod の一部（string/number/boolean/enum/array/object/union/optional/describe）を JSON Schema で作る `tool.schema` を提供する
+- ローダーは `tools/` の各ファイルを読み、`ctx.tool.transform` で `codemode: false` の直接ツールとして登録する。1.x の `context.worktree` / `directory` には `ctx.location.directory`（MDium が開いたフォルダ）を渡す
+- 接続時の `ensureBuiltinFiles` で、内容が違うファイルだけを書き直す（フォルダは MDium の所有）
+- 組み込みプラグイン（superpowers・oh-my-opencode）は第三者の 1.x 形式パッケージで、MDium 側では変換できない。2.x では使えないことを既知の制限とする
 
 ### PR 3: ワークフローの opencode アダプタ
 

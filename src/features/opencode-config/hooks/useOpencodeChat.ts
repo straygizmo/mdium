@@ -28,6 +28,7 @@ import { isAzureRefusal, isAzureProviderActive } from "../lib/provider-detection
 import { evaluateStall, STALL_TICK_MS } from "./stall-watchdog";
 import { applyForward, applyReverse } from "@/shared/lib/replacement";
 import { createCompatClient, type OpencodeClientLike } from "../lib/opencode-v2/compat-client";
+import { buildV2PluginFiles, V2_PLUGIN_DIR_NAME } from "../lib/opencode-v2/plugin-files";
 import {
   basicAuthHeader,
   generateServerPassword,
@@ -1078,6 +1079,22 @@ async function ensureBuiltinFiles(): Promise<void> {
       console.log(`[opencode] installed builtin tool: ${toolPath}`);
     } catch (e) {
       console.warn(`[opencode] failed to install tool ${entry.fileName}:`, e);
+    }
+  }
+
+  // opencode 2.x loads tools only from plugins: the same builtin tools as a
+  // plugin folder MDium owns (opencode 1.x ignores plugin folders). Rewrite a
+  // file only when its content differs.
+  const pluginDir = `${configDir}${sep}plugins${sep}${V2_PLUGIN_DIR_NAME}`;
+  for (const file of buildV2PluginFiles(Object.values(BUILTIN_CUSTOM_TOOLS))) {
+    const filePath = `${pluginDir}${sep}${file.path.split("/").join(sep)}`;
+    const existing = await invoke<string>("read_text_file", { path: filePath }).catch(() => null);
+    if (existing === file.content) continue;
+    try {
+      await invoke("write_text_file_with_dirs", { path: filePath, content: file.content });
+      console.log(`[opencode] installed 2.x plugin file: ${filePath}`);
+    } catch (e) {
+      console.warn(`[opencode] failed to install 2.x plugin file ${file.path}:`, e);
     }
   }
 
