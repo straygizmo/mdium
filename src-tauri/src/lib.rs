@@ -319,6 +319,7 @@ pub fn run() {
             commands::codex_config::codex_write_mcp_server,
             commands::codex_config::codex_delete_mcp_server,
             commands::codex_config::codex_set_mcp_server_enabled,
+            commands::codex_config::codex_write_model_provider,
             // RAG operations
             commands::rag::rag_get_status,
             commands::rag::rag_list_files,
