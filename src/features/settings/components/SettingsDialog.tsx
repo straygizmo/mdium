@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo, useEffect } from "react";
 import { isApiKeyEnvRef } from "@/shared/lib/ai-api-key-env";
+import { planCodexSync, syncProviderToCodex } from "@/shared/lib/codex-provider-sync";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -26,6 +27,14 @@ const PROVIDERS = [
   { id: "openai",    label: "OpenAI (ChatGPT)",       format: "openai" as const,    baseUrl: "https://api.openai.com/v1",                                model: "gpt-5.1" },
   { id: "custom",    label: "Custom",                 format: "openai" as const,    baseUrl: "",                                                         model: "" },
 ];
+
+/** i18n key of the Codex sync note under the API key field, per sync plan. */
+const CODEX_SYNC_HINT = {
+  sync: "codexSync",
+  unsupported: "codexSyncUnsupported",
+  needsEnvRef: "codexSyncNeedsEnvRef",
+  incomplete: "codexSyncIncomplete",
+} as const;
 
 interface SettingsDialogProps {
   filterVisibility?: {
@@ -245,6 +254,9 @@ export function SettingsDialog({ filterVisibility, onSaveFilterVisibility }: Set
     setSpeechModel(localSpeechModel);
     setExperimentalFlows(localExperimentalFlows);
     setAiSettings(localAi);
+    syncProviderToCodex(localAi).catch((e) =>
+      showMessage(`${t("codexSyncFailed")}: ${String(e)}`, { kind: "error" }),
+    );
     useSettingsStore.getState().setMediumSettings(localMedium);
     onSaveFilterVisibility?.(localVisibility);
     setShowSettings(false);
@@ -541,6 +553,9 @@ export function SettingsDialog({ filterVisibility, onSaveFilterVisibility }: Set
                     : isApiKeyEnvRef(localAi.apiKey)
                     ? t("aiApiKeyFromEnv")
                     : t("aiSyncToOpencode")}
+                </span>
+                <span className="settings-dialog__sync-hint">
+                  {t(CODEX_SYNC_HINT[planCodexSync(localAi).kind])}
                 </span>
               </div>
 

@@ -212,6 +212,80 @@ pub fn codex_set_mcp_server_enabled(path: String, name: String, enabled: bool) -
     save_doc(path, &doc)
 }
 
+/// Id of the `[model_providers.<id>]` table MDium manages from its AI API settings.
+pub const MDIUM_PROVIDER_ID: &str = "mdium";
+
+/// The AI API settings MDium writes to Codex's global config.toml as a model provider.
+#[derive(Deserialize, Clone, Debug, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct CodexModelProvider {
+    pub base_url: String,
+    pub model: String,
+    /// Environment variable holding the API key (None for keyless servers such as Ollama).
+    #[serde(default)]
+    pub env_key: Option<String>,
+    #[serde(default)]
+    pub query_params: BTreeMap<String, String>,
+}
+
+/// Set a top-level string key, keeping the comments and spacing around an existing value.
+fn set_root_str(doc: &mut DocumentMut, key: &str, value: &str) {
+    if let Some(existing) = doc.get_mut(key).and_then(Item::as_value_mut) {
+        let decor = existing.decor().clone();
+        *existing = Value::from(value);
+        *existing.decor_mut() = decor;
+    } else {
+        doc.insert(key, Item::Value(Value::from(value)));
+    }
+}
+
+/// Point Codex at MDium's provider: top-level `model_provider` and `model`, plus a
+/// `[model_providers.mdium]` table that MDium owns and rewrites as a whole. Codex only
+/// speaks the Responses API, so `wire_api` is always "responses".
+fn set_model_provider(doc: &mut DocumentMut, provider: &CodexModelProvider) -> Result<(), String> {
+    set_root_str(doc, "model_provider", MDIUM_PROVIDER_ID);
+    if provider.model.trim().is_empty() {
+        doc.remove("model");
+    } else {
+        set_root_str(doc, "model", provider.model.trim());
+    }
+
+    let mut table = Table::new();
+    table.insert("name", Item::Value(Value::from("MDium")));
+    table.insert("base_url", Item::Value(Value::from(provider.base_url.trim().trim_end_matches('/'))));
+    if let Some(key) = provider.env_key.as_deref().map(str::trim).filter(|k| !k.is_empty()) {
+        table.insert("env_key", Item::Value(Value::from(key)));
+    }
+    table.insert("wire_api", Item::Value(Value::from("responses")));
+    if !provider.query_params.is_empty() {
+        let mut params = toml_edit::InlineTable::new();
+        for (k, v) in &provider.query_params {
+            params.insert(k, Value::from(v.as_str()));
+        }
+        table.insert("query_params", Item::Value(Value::InlineTable(params)));
+    }
+
+    let providers = doc
+        .entry("model_providers")
+        .or_insert_with(|| {
+            let mut t = Table::new();
+            t.set_implicit(true);
+            Item::Table(t)
+        })
+        .as_table_like_mut()
+        .ok_or_else(|| "model_providers is not a table".to_string())?;
+    providers.insert(MDIUM_PROVIDER_ID, Item::Table(table));
+    Ok(())
+}
+
+#[tauri::command]
+pub fn codex_write_model_provider(path: String, provider: CodexModelProvider) -> Result<(), String> {
+    let path = Path::new(&path);
+    let mut doc = load_doc(path)?;
+    set_model_provider(&mut doc, &provider)?;
+    save_doc(path, &doc)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -333,5 +407,60 @@ bearer_token_env_var = "EXAMPLE_TOKEN"
         remove_server(&mut doc, "docs");
         assert_eq!(servers_from_doc(&doc).len(), 1);
         assert!(doc.to_string().contains("[projects.'c:\\work']"));
+    }
+    #[test]
+    fn writes_model_provider_and_keeps_other_content() {
+        let mut doc: DocumentMut = SAMPLE.parse().unwrap();
+        let mut query_params = BTreeMap::new();
+        query_params.insert("api-version".to_string(), "2025-04-01-preview".to_string());
+        set_model_provider(
+            &mut doc,
+            &CodexModelProvider {
+                base_url: "https://res.openai.azure.com/openai/".into(),
+                model: "gpt-5.1".into(),
+                env_key: Some("AZURE_KEY".into()),
+                query_params,
+            },
+        )
+        .unwrap();
+        let text = doc.to_string();
+        let reparsed: DocumentMut = text.parse().unwrap();
+        assert_eq!(reparsed["model_provider"].as_str(), Some("mdium"));
+        assert_eq!(reparsed["model"].as_str(), Some("gpt-5.1"));
+        let p = &reparsed["model_providers"]["mdium"];
+        assert_eq!(p["base_url"].as_str(), Some("https://res.openai.azure.com/openai"));
+        assert_eq!(p["env_key"].as_str(), Some("AZURE_KEY"));
+        assert_eq!(p["wire_api"].as_str(), Some("responses"));
+        assert_eq!(p["query_params"]["api-version"].as_str(), Some("2025-04-01-preview"));
+        // Existing settings survive
+        assert!(text.contains("# user config"));
+        assert_eq!(servers_from_doc(&reparsed).len(), 2);
+        assert!(!text.contains("[model_providers]\n"));
+    }
+
+    #[test]
+    fn rewriting_model_provider_replaces_the_mdium_table() {
+        let mut doc = DocumentMut::new();
+        let first = CodexModelProvider {
+            base_url: "https://api.openai.com/v1".into(),
+            model: "gpt-5.1".into(),
+            env_key: Some("OPENAI_API_KEY".into()),
+            query_params: BTreeMap::new(),
+        };
+        set_model_provider(&mut doc, &first).unwrap();
+        set_model_provider(
+            &mut doc,
+            &CodexModelProvider {
+                base_url: "http://localhost:11434/v1".into(),
+                model: "llama3.2".into(),
+                env_key: None,
+                query_params: BTreeMap::new(),
+            },
+        )
+        .unwrap();
+        let p = &doc["model_providers"]["mdium"];
+        assert_eq!(p["base_url"].as_str(), Some("http://localhost:11434/v1"));
+        assert!(p.get("env_key").is_none());
+        assert_eq!(doc["model"].as_str(), Some("llama3.2"));
     }
 }
