@@ -125,6 +125,66 @@ fn build_request(
     }
 }
 
+/// True for the OpenAI-compatible Chat Completions format (not Anthropic, Azure or Responses).
+fn is_chat_completions(api_format: &str) -> bool {
+    !matches!(api_format, "anthropic" | "azure" | "openai-responses")
+}
+
+/// Rename `max_tokens` to `max_completion_tokens` in a Chat Completions body.
+fn use_max_completion_tokens(body: &mut serde_json::Value) {
+    if let Some(obj) = body.as_object_mut() {
+        if let Some(v) = obj.remove("max_tokens") {
+            obj.insert("max_completion_tokens".to_string(), v);
+        }
+    }
+}
+
+/// True when a server rejected `max_tokens` and asks for `max_completion_tokens`.
+fn rejects_max_tokens(status: u16, body: &str) -> bool {
+    status == 400 && body.contains("max_tokens") && body.contains("max_completion_tokens")
+}
+
+/// POST an OpenAI-compatible Chat Completions request. Newer OpenAI models reject
+/// `max_tokens` and require `max_completion_tokens`, while many compatible servers
+/// only know `max_tokens`: use the new name for api.openai.com, and retry once with
+/// it when another server rejects the old one.
+async fn send_chat_completions(
+    client: &reqwest::Client,
+    url: &str,
+    api_key: &str,
+    mut body: serde_json::Value,
+) -> Result<reqwest::Response, String> {
+    if url.contains("api.openai.com") {
+        use_max_completion_tokens(&mut body);
+    }
+    let send = |body: &serde_json::Value| {
+        client
+            .post(url)
+            .header("Content-Type", "application/json")
+            .header("Authorization", format!("Bearer {}", api_key))
+            .json(body)
+            .send()
+    };
+    let res = send(&body).await.map_err(|e| e.to_string())?;
+    let status = res.status().as_u16();
+    if status != 400 || body.get("max_tokens").is_none() {
+        return Ok(res);
+    }
+    let text = res.text().await.unwrap_or_default();
+    if !rejects_max_tokens(status, &text) {
+        return Err(format!("HTTP {}: {}", status, truncate_chars(&text, 500)));
+    }
+    use_max_completion_tokens(&mut body);
+    send(&body).await.map_err(|e| e.to_string())
+}
+
+fn truncate_chars(s: &str, max: usize) -> &str {
+    match s.char_indices().nth(max) {
+        Some((idx, _)) => &s[..idx],
+        None => s,
+    }
+}
+
 async fn parse_ai_response(res: reqwest::Response, api_format: &str) -> Result<String, String> {
     let status = res.status().as_u16();
     let body = res.text().await.unwrap_or_default();
@@ -249,18 +309,12 @@ pub async fn ai_test_connection(req: AiTestRequest) -> Result<String, String> {
         _ => {
             // OpenAI compatible
             let url = format!("{}/chat/completions", req.base_url.trim_end_matches('/'));
-            client
-                .post(&url)
-                .header("Content-Type", "application/json")
-                .header("Authorization", format!("Bearer {}", api_key))
-                .json(&serde_json::json!({
-                    "model": req.model,
-                    "messages": [{"role": "user", "content": "hi"}],
-                    "max_tokens": 16
-                }))
-                .send()
-                .await
-                .map_err(|e| e.to_string())?
+            let body = serde_json::json!({
+                "model": req.model,
+                "messages": [{"role": "user", "content": "hi"}],
+                "max_tokens": 16
+            });
+            send_chat_completions(&client, &url, &api_key, body).await?
         }
     };
 
@@ -318,11 +372,15 @@ pub async fn ai_chat(req: AiChatRequest) -> Result<String, String> {
     };
 
     let api_key = resolve_api_key(&req.api_key)?;
-    let res = build_request(&client, &endpoint, &api_key)
-        .json(&body)
-        .send()
-        .await
-        .map_err(|e| e.to_string())?;
+    let res = if is_chat_completions(&req.api_format) {
+        send_chat_completions(&client, &endpoint.url, &api_key, body).await?
+    } else {
+        build_request(&client, &endpoint, &api_key)
+            .json(&body)
+            .send()
+            .await
+            .map_err(|e| e.to_string())?
+    };
 
     parse_ai_response(res, &req.api_format).await
 }
@@ -396,11 +454,15 @@ pub async fn ai_chat_with_image(req: AiChatWithImageRequest) -> Result<String, S
     };
 
     let api_key = resolve_api_key(&req.api_key)?;
-    let res = build_request(&client, &endpoint, &api_key)
-        .json(&body)
-        .send()
-        .await
-        .map_err(|e| e.to_string())?;
+    let res = if is_chat_completions(&req.api_format) {
+        send_chat_completions(&client, &endpoint.url, &api_key, body).await?
+    } else {
+        build_request(&client, &endpoint, &api_key)
+            .json(&body)
+            .send()
+            .await
+            .map_err(|e| e.to_string())?
+    };
 
     parse_ai_response(res, &req.api_format).await
 }
@@ -429,6 +491,25 @@ mod tests {
         assert_eq!(resolve_api_key_with("{env:GEMINI_API_KEY}", env).unwrap(), "from-env");
         assert!(resolve_api_key_with("{env:MISSING}", env).is_err());
         assert!(resolve_api_key_with("{env:EMPTY_VAR}", env).is_err());
+    }
+
+    #[test]
+    fn max_tokens_is_renamed_for_completion_tokens() {
+        let mut body = serde_json::json!({"model": "m", "max_tokens": 16});
+        use_max_completion_tokens(&mut body);
+        assert!(body.get("max_tokens").is_none());
+        assert_eq!(body["max_completion_tokens"], 16);
+    }
+
+    #[test]
+    fn detects_servers_that_reject_max_tokens() {
+        let msg = r#"{"error":{"message":"Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead."}}"#;
+        assert!(rejects_max_tokens(400, msg));
+        assert!(!rejects_max_tokens(401, msg));
+        assert!(!rejects_max_tokens(400, r#"{"error":{"message":"bad model"}}"#));
+        assert!(is_chat_completions("openai"));
+        assert!(!is_chat_completions("openai-responses"));
+        assert!(!is_chat_completions("azure"));
     }
 
     #[test]
