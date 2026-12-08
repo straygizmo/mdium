@@ -3,6 +3,7 @@ import { useUiStore } from "@/stores/ui-store";
 import { NativeChat } from "@/features/agent-chat/components/NativeChat";
 import { CodexSettings } from "./CodexSettings";
 import "@/features/claude-config/components/ClaudePanel.css";
+import "@/features/opencode-config/components/OpencodeConfigPanel.css";
 
 interface CodexPanelProps {
   folder: string;
@@ -16,17 +17,17 @@ export function CodexPanel({ folder }: CodexPanelProps) {
 
   return (
     <div className="claude-panel">
-      <div className="claude-panel__top-tabs">
+      <div className="oc-panel__top-tabs">
         <button
           type="button"
-          className={`claude-panel__top-tab${topTab === "chat" ? " claude-panel__top-tab--active" : ""}`}
+          className={`oc-panel__top-tab${topTab === "chat" ? " oc-panel__top-tab--active" : ""}`}
           onClick={() => setTopTab("chat")}
         >
           {t("tabChat")}
         </button>
         <button
           type="button"
-          className={`claude-panel__top-tab${topTab === "settings" ? " claude-panel__top-tab--active" : ""}`}
+          className={`oc-panel__top-tab${topTab === "settings" ? " oc-panel__top-tab--active" : ""}`}
           onClick={() => setTopTab("settings")}
         >
           {t("tabSettings")}
