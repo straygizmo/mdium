@@ -81,7 +81,8 @@ export interface AiSettings {
   apiKey: string;
   model: string;
   baseUrl: string;
-  apiFormat: "openai" | "anthropic" | "azure";
+  /** "openai" = Chat Completions API, "openai-responses" = Responses API (custom provider only) */
+  apiFormat: "openai" | "openai-responses" | "anthropic" | "azure";
   verifiedModels?: Record<string, string[]>;
   azureResourceName?: string;
   azureApiVersion?: string;
