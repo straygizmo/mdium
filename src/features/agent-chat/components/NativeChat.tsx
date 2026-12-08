@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
@@ -11,6 +11,8 @@ import "@/features/opencode-config/components/OpencodeChat.css";
 interface Props {
   folder: string;
   provider: AgentProvider;
+  /** Config badges (MCP, skills, ...) shown under the toolbar, like the opencode chat. */
+  badges?: ReactNode;
 }
 
 const ERROR_KEYS: Record<string, string> = {
@@ -59,7 +61,7 @@ function AssistantMessage({ text }: { text: string }) {
   );
 }
 
-export function NativeChat({ folder, provider }: Props) {
+export function NativeChat({ folder, provider, badges }: Props) {
   const { t, i18n } = useTranslation("agent-chat");
   const chat = useAgentChatStore((s) => s.chats[chatKey(folder, provider)] ?? emptyChat);
   const { send, cancel, newSession, respondPermission, listSessions } = useAgentChatStore.getState();
@@ -123,6 +125,8 @@ export function NativeChat({ folder, provider }: Props) {
         {chat.status === "starting" && <span className="agent-chat__status">{t("starting")}</span>}
         {chat.status === "running" && <span className="agent-chat__status">{t("running")}</span>}
       </div>
+
+      {badges}
 
       <div className="oc-chat__messages agent-chat__messages">
         {chat.entries.map((entry) => <EntryView key={entry.id} entry={entry} />)}

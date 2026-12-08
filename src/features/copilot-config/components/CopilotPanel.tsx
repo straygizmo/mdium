@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useUiStore } from "@/stores/ui-store";
 import { NativeChat } from "@/features/agent-chat/components/NativeChat";
 import { CopilotSettings } from "./CopilotSettings";
+import { CopilotConfigBadges } from "./CopilotConfigBadges";
 import "@/features/claude-config/components/ClaudePanel.css";
 import "@/features/opencode-config/components/OpencodeConfigPanel.css";
 
@@ -33,7 +34,7 @@ export function CopilotPanel({ folder }: CopilotPanelProps) {
           {t("tabSettings")}
         </button>
       </div>
-      {topTab === "chat" ? <NativeChat folder={folder} provider="copilot" /> : <CopilotSettings folder={folder} />}
+      {topTab === "chat" ? <NativeChat folder={folder} provider="copilot" badges={<CopilotConfigBadges folder={folder} />} /> : <CopilotSettings folder={folder} />}
     </div>
   );
 }
