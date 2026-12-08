@@ -37,3 +37,13 @@
 .agent-chat__tool-failed {
   color: var(--error, var(--text));
 }
+
+/* NativeChat (Codex / Copilot) reuses the opencode chat styles; the opencode chat
+   splits messages and input with a draggable divider, here the list just fills. */
+.agent-chat__messages {
+  flex: 1;
+}
+
+.agent-chat__input-area {
+  flex: 0 0 auto;
+}

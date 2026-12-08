@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { marked } from "marked";
+import DOMPurify from "dompurify";
 import type { AgentProvider, AgentSessionSummary } from "@/shared/types/agent-runner";
 import { chatKey, emptyChat, useAgentChatStore, type ChatEntry } from "../agent-chat-store";
 import "@/features/claude-config/components/ClaudePanel.css";
+// Chat layout and message styles are shared with the opencode chat so every provider looks the same.
+import "@/features/opencode-config/components/OpencodeChat.css";
 
 interface Props {
   folder: string;
@@ -37,9 +41,20 @@ function EntryView({ entry }: { entry: ChatEntry }) {
       </div>
     );
   }
+  if (entry.role === "assistant") return <AssistantMessage text={entry.text} />;
   return (
-    <div className={`claude-chat__msg claude-chat__msg--${entry.role}`}>
-      <div className="claude-chat__text">{entry.text}</div>
+    <div className="oc-chat__msg oc-chat__msg--user">
+      <div className="oc-chat__msg-content">{entry.text}</div>
+    </div>
+  );
+}
+
+/** Assistant reply rendered as Markdown, like the opencode chat. */
+function AssistantMessage({ text }: { text: string }) {
+  const html = useMemo(() => DOMPurify.sanitize(marked.parse(text, { async: false }) as string), [text]);
+  return (
+    <div className="oc-chat__msg oc-chat__msg--assistant">
+      <div className="oc-chat__msg-content" dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   );
 }
@@ -72,15 +87,20 @@ export function NativeChat({ folder, provider }: Props) {
   };
 
   return (
-    <div className="claude-chat">
-      <div className="claude-chat__toolbar">
-        <button type="button" className="claude-chat__toolbar-btn" onClick={() => void newSession(folder, provider)} disabled={busy} title={t("newSession")} aria-label={t("newSession")}>
-          +
+    <div className="oc-chat">
+      <div className="oc-chat__toolbar">
+        <button type="button" className="oc-chat__toolbar-btn" onClick={() => void newSession(folder, provider)} disabled={busy} title={t("newSession")} aria-label={t("newSession")}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <line x1="9" y1="15" x2="15" y2="15" />
+          </svg>
         </button>
         {provider === "copilot" && (
           <button
             type="button"
-            className="claude-chat__toolbar-btn"
+            className="oc-chat__toolbar-btn"
             disabled={busy}
             title={t("history")}
             aria-label={t("history")}
@@ -94,14 +114,17 @@ export function NativeChat({ folder, provider }: Props) {
                 });
             }}
           >
-            ⟲
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
           </button>
         )}
         {chat.status === "starting" && <span className="agent-chat__status">{t("starting")}</span>}
         {chat.status === "running" && <span className="agent-chat__status">{t("running")}</span>}
       </div>
 
-      <div className="claude-chat__messages">
+      <div className="oc-chat__messages agent-chat__messages">
         {chat.entries.map((entry) => <EntryView key={entry.id} entry={entry} />)}
         {pendingPermission && (
           <div className="claude-permission">
@@ -121,10 +144,10 @@ export function NativeChat({ folder, provider }: Props) {
         <div ref={bottomRef} />
       </div>
 
-      <div className="claude-chat__input-area">
-        <div className="claude-chat__input-wrapper">
+      <div className="oc-chat__input-area agent-chat__input-area">
+        <div className="oc-chat__input-wrapper">
           <textarea
-            className="claude-chat__input"
+            className="oc-chat__input"
             aria-label={t("placeholder")}
             placeholder={t("placeholder")}
             rows={2}
@@ -137,14 +160,18 @@ export function NativeChat({ folder, provider }: Props) {
               }
             }}
           />
-          <div className="claude-chat__input-actions">
+          <div className="oc-chat__input-actions">
             {chat.status === "running" ? (
-              <button type="button" className="claude-chat__send" onClick={() => void cancel(folder, provider)} title={t("stop")} aria-label={t("stop")}>
-                ■
+              <button type="button" className="oc-chat__send" onClick={() => void cancel(folder, provider)} title={t("stop")} aria-label={t("stop")}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="6" width="12" height="12" rx="1" />
+                </svg>
               </button>
             ) : (
-              <button type="button" className="claude-chat__send" onClick={submit} disabled={busy || !input.trim()} title={t("send")} aria-label={t("send")}>
-                ➤
+              <button type="button" className="oc-chat__send" onClick={submit} disabled={busy || !input.trim()} title={t("send")} aria-label={t("send")}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m14 10l-3 3m9.288-9.969a.535.535 0 0 1 .68.681l-5.924 16.93a.535.535 0 0 1-.994.04l-3.219-7.242a.54.54 0 0 0-.271-.271l-7.242-3.22a.535.535 0 0 1 .04-.993z"/>
+                </svg>
               </button>
             )}
           </div>
