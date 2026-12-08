@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo, useEffect } from "react";
+import { isApiKeyEnvRef } from "@/shared/lib/ai-api-key-env";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -523,10 +524,13 @@ export function SettingsDialog({ filterVisibility, onSaveFilterVisibility }: Set
 
 
               <div className="settings-dialog__field">
-                <label className="settings-dialog__label">{t("aiApiKey")}</label>
+                <label className="settings-dialog__label">
+                  {t("aiApiKey")}
+                  <span className="settings-dialog__label-hint">{t("aiApiKeyEnvRefHint")}</span>
+                </label>
                 <input
                   className="settings-dialog__input"
-                  type="password"
+                  type={isApiKeyEnvRef(localAi.apiKey) ? "text" : "password"}
                   value={localAi.apiKey}
                   onChange={(e) => updateAi({ apiKey: e.target.value })}
                   placeholder="sk-..."
@@ -534,6 +538,8 @@ export function SettingsDialog({ filterVisibility, onSaveFilterVisibility }: Set
                 <span className="settings-dialog__sync-hint">
                   {localAi.provider === "custom" || localAi.provider === "ollama"
                     ? t("aiSyncToOpencodeNotSupported")
+                    : isApiKeyEnvRef(localAi.apiKey)
+                    ? t("aiApiKeyFromEnv")
                     : t("aiSyncToOpencode")}
                 </span>
               </div>

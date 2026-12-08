@@ -20,6 +20,8 @@
   "aiProvider": "プロバイダー",
   "aiModel": "モデル",
   "aiApiKey": "APIキー",
+  "aiApiKeyEnvRefHint": "または {env:環境変数名}",
+  "aiApiKeyFromEnv": "環境変数から読み込み(opencode へは同期しません)",
   "aiEndpoint": "エンドポイント",
   "aiApiFormat": "API 形式",
   "aiApiFormatCompletions": "Chat Completions (/chat/completions)",

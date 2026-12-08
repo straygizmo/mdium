@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { AiSettings } from "@/shared/types";
+import { isApiKeyEnvRef } from "@/shared/lib/ai-api-key-env";
 
 const PROVIDER_MAP: Record<string, string> = {
   anthropic: "anthropic",
@@ -52,7 +53,9 @@ async function syncModelToOpencode(opencodeProvider: string, model: string): Pro
 
 export async function syncProviderToOpencode(aiSettings: AiSettings): Promise<void> {
   const opencodeProvider = PROVIDER_MAP[aiSettings.provider];
-  if (!opencodeProvider || !aiSettings.apiKey) return;
+  // An empty key or an {env:NAME} reference is not a real key: opencode reads
+  // provider environment variables on its own, so there is nothing to write.
+  if (!opencodeProvider || !aiSettings.apiKey.trim() || isApiKeyEnvRef(aiSettings.apiKey)) return;
 
   const authPath = await getAuthJsonPath();
 

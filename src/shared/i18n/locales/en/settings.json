@@ -20,6 +20,8 @@
   "aiProvider": "Provider",
   "aiModel": "Model",
   "aiApiKey": "API Key",
+  "aiApiKeyEnvRefHint": "or {env:ENV_VAR_NAME}",
+  "aiApiKeyFromEnv": "Read from the environment variable (not synced to opencode)",
   "aiEndpoint": "Endpoint",
   "aiApiFormat": "API Format",
   "aiApiFormatCompletions": "Chat Completions (/chat/completions)",

@@ -49,6 +49,29 @@ struct AiEndpoint {
     api_format: String,
 }
 
+/// Resolve the API key to send: `{env:NAME}` reads the environment variable
+/// NAME, anything else is used as-is.
+fn resolve_api_key_with(
+    api_key: &str,
+    lookup: impl Fn(&str) -> Option<String>,
+) -> Result<String, String> {
+    let trimmed = api_key.trim();
+    if let Some(name) = trimmed
+        .strip_prefix("{env:")
+        .and_then(|rest| rest.strip_suffix('}'))
+    {
+        let name = name.trim();
+        return lookup(name)
+            .filter(|v| !v.is_empty())
+            .ok_or_else(|| format!("Environment variable '{}' is not set", name));
+    }
+    Ok(trimmed.to_string())
+}
+
+fn resolve_api_key(api_key: &str) -> Result<String, String> {
+    resolve_api_key_with(api_key, |name| std::env::var(name).ok())
+}
+
 fn build_client(timeout_secs: u64) -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(timeout_secs))
@@ -166,6 +189,7 @@ pub async fn ai_test_connection(req: AiTestRequest) -> Result<String, String> {
         .timeout(std::time::Duration::from_secs(15))
         .build()
         .map_err(|e| e.to_string())?;
+    let api_key = resolve_api_key(&req.api_key)?;
 
     let res = match req.api_format.as_str() {
         "anthropic" => {
@@ -173,7 +197,7 @@ pub async fn ai_test_connection(req: AiTestRequest) -> Result<String, String> {
             client
                 .post(&url)
                 .header("Content-Type", "application/json")
-                .header("x-api-key", &req.api_key)
+                .header("x-api-key", &api_key)
                 .header("anthropic-version", "2023-06-01")
                 .json(&serde_json::json!({
                     "model": req.model,
@@ -198,7 +222,7 @@ pub async fn ai_test_connection(req: AiTestRequest) -> Result<String, String> {
             client
                 .post(&url)
                 .header("Content-Type", "application/json")
-                .header("api-key", &req.api_key)
+                .header("api-key", &api_key)
                 .json(&serde_json::json!({
                     "messages": [{"role": "user", "content": "hi"}],
                     "max_completion_tokens": 16
@@ -212,7 +236,7 @@ pub async fn ai_test_connection(req: AiTestRequest) -> Result<String, String> {
             client
                 .post(&url)
                 .header("Content-Type", "application/json")
-                .header("Authorization", format!("Bearer {}", req.api_key))
+                .header("Authorization", format!("Bearer {}", api_key))
                 .json(&serde_json::json!({
                     "model": req.model,
                     "input": "hi",
@@ -228,7 +252,7 @@ pub async fn ai_test_connection(req: AiTestRequest) -> Result<String, String> {
             client
                 .post(&url)
                 .header("Content-Type", "application/json")
-                .header("Authorization", format!("Bearer {}", req.api_key))
+                .header("Authorization", format!("Bearer {}", api_key))
                 .json(&serde_json::json!({
                     "model": req.model,
                     "messages": [{"role": "user", "content": "hi"}],
@@ -293,7 +317,8 @@ pub async fn ai_chat(req: AiChatRequest) -> Result<String, String> {
         }),
     };
 
-    let res = build_request(&client, &endpoint, &req.api_key)
+    let api_key = resolve_api_key(&req.api_key)?;
+    let res = build_request(&client, &endpoint, &api_key)
         .json(&body)
         .send()
         .await
@@ -370,7 +395,8 @@ pub async fn ai_chat_with_image(req: AiChatWithImageRequest) -> Result<String, S
         }),
     };
 
-    let res = build_request(&client, &endpoint, &req.api_key)
+    let api_key = resolve_api_key(&req.api_key)?;
+    let res = build_request(&client, &endpoint, &api_key)
         .json(&body)
         .send()
         .await
@@ -382,6 +408,28 @@ pub async fn ai_chat_with_image(req: AiChatWithImageRequest) -> Result<String, S
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn env(name: &str) -> Option<String> {
+        match name {
+            "GEMINI_API_KEY" => Some("from-env".into()),
+            "EMPTY_VAR" => Some(String::new()),
+            _ => None,
+        }
+    }
+
+    #[test]
+    fn api_key_literal_is_used_as_is() {
+        assert_eq!(resolve_api_key_with(" sk-1 ", env).unwrap(), "sk-1");
+        // An empty key is not read from any environment variable
+        assert_eq!(resolve_api_key_with("", env).unwrap(), "");
+    }
+
+    #[test]
+    fn env_reference_reads_named_variable() {
+        assert_eq!(resolve_api_key_with("{env:GEMINI_API_KEY}", env).unwrap(), "from-env");
+        assert!(resolve_api_key_with("{env:MISSING}", env).is_err());
+        assert!(resolve_api_key_with("{env:EMPTY_VAR}", env).is_err());
+    }
 
     #[test]
     fn responses_endpoint_uses_responses_path() {
