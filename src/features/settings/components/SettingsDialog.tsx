@@ -576,6 +576,22 @@ export function SettingsDialog({ filterVisibility, onSaveFilterVisibility }: Set
                 </div>
               )}
 
+              {localAi.provider === "custom" && (
+                <div className="settings-dialog__field">
+                  <label className="settings-dialog__label">{t("aiApiFormat")}</label>
+                  <select
+                    className="settings-dialog__select"
+                    value={localAi.apiFormat === "openai-responses" ? "openai-responses" : "openai"}
+                    onChange={(e) =>
+                      updateAi({ apiFormat: e.target.value as "openai" | "openai-responses" })
+                    }
+                  >
+                    <option value="openai">{t("aiApiFormatCompletions")}</option>
+                    <option value="openai-responses">{t("aiApiFormatResponses")}</option>
+                  </select>
+                </div>
+              )}
+
               <div className="settings-dialog__field">
                 <label className="settings-dialog__label">{t("aiModel")}</label>
                 {manualModelInput || localAi.provider === "custom" ? (

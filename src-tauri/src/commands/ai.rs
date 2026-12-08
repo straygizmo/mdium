@@ -6,7 +6,7 @@ pub struct AiTestRequest {
     pub base_url: String,
     pub api_key: String,
     pub model: String,
-    pub api_format: String, // "openai" | "anthropic" | "azure"
+    pub api_format: String, // "openai" | "openai-responses" | "anthropic" | "azure"
     #[serde(default)]
     pub azure_api_version: String,
 }
@@ -71,6 +71,7 @@ fn build_endpoint(base_url: &str, api_format: &str, azure_api_version: &str) -> 
                 ver
             )
         }
+        "openai-responses" => format!("{}/responses", base_url.trim_end_matches('/')),
         _ => format!("{}/chat/completions", base_url.trim_end_matches('/')),
     };
     AiEndpoint {
@@ -125,6 +126,8 @@ async fn parse_ai_response(res: reqwest::Response, api_format: &str) -> Result<S
             .as_str()
             .unwrap_or("")
             .to_string()
+    } else if api_format == "openai-responses" {
+        extract_responses_text(&json)
     } else {
         json["choices"][0]["message"]["content"]
             .as_str()
@@ -133,6 +136,28 @@ async fn parse_ai_response(res: reqwest::Response, api_format: &str) -> Result<S
     };
 
     Ok(text)
+}
+
+/// Extract the assistant text from an OpenAI Responses API result.
+/// Concatenates every `output_text` part of every `message` output item;
+/// falls back to the top-level `output_text` some compatible servers return.
+fn extract_responses_text(json: &serde_json::Value) -> String {
+    let mut text = String::new();
+    if let Some(items) = json["output"].as_array() {
+        for item in items.iter().filter(|i| i["type"] == "message") {
+            if let Some(parts) = item["content"].as_array() {
+                for part in parts.iter().filter(|p| p["type"] == "output_text") {
+                    text.push_str(part["text"].as_str().unwrap_or(""));
+                }
+            }
+        }
+    }
+    if text.is_empty() {
+        if let Some(t) = json["output_text"].as_str() {
+            text.push_str(t);
+        }
+    }
+    text
 }
 
 #[tauri::command]
@@ -177,6 +202,21 @@ pub async fn ai_test_connection(req: AiTestRequest) -> Result<String, String> {
                 .json(&serde_json::json!({
                     "messages": [{"role": "user", "content": "hi"}],
                     "max_completion_tokens": 16
+                }))
+                .send()
+                .await
+                .map_err(|e| e.to_string())?
+        }
+        "openai-responses" => {
+            let url = format!("{}/responses", req.base_url.trim_end_matches('/'));
+            client
+                .post(&url)
+                .header("Content-Type", "application/json")
+                .header("Authorization", format!("Bearer {}", req.api_key))
+                .json(&serde_json::json!({
+                    "model": req.model,
+                    "input": "hi",
+                    "max_output_tokens": 16
                 }))
                 .send()
                 .await
@@ -237,6 +277,12 @@ pub async fn ai_chat(req: AiChatRequest) -> Result<String, String> {
             ],
             "max_completion_tokens": max_tokens
         }),
+        "openai-responses" => serde_json::json!({
+            "model": req.model,
+            "instructions": req.system_prompt,
+            "input": [{"role": "user", "content": req.user_message}],
+            "max_output_tokens": max_tokens
+        }),
         _ => serde_json::json!({
             "model": req.model,
             "messages": [
@@ -296,6 +342,18 @@ pub async fn ai_chat_with_image(req: AiChatWithImageRequest) -> Result<String, S
             ],
             "max_completion_tokens": 256
         }),
+        "openai-responses" => serde_json::json!({
+            "model": req.model,
+            "instructions": req.system_prompt,
+            "input": [{
+                "role": "user",
+                "content": [
+                    {"type": "input_image", "image_url": data_url},
+                    {"type": "input_text", "text": req.user_message}
+                ]
+            }],
+            "max_output_tokens": 256
+        }),
         _ => serde_json::json!({
             "model": req.model,
             "messages": [
@@ -319,4 +377,37 @@ pub async fn ai_chat_with_image(req: AiChatWithImageRequest) -> Result<String, S
         .map_err(|e| e.to_string())?;
 
     parse_ai_response(res, &req.api_format).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn responses_endpoint_uses_responses_path() {
+        let ep = build_endpoint("https://api.example.com/v1/", "openai-responses", "");
+        assert_eq!(ep.url, "https://api.example.com/v1/responses");
+        let ep = build_endpoint("https://api.example.com/v1", "openai", "");
+        assert_eq!(ep.url, "https://api.example.com/v1/chat/completions");
+    }
+
+    #[test]
+    fn extract_responses_text_joins_message_parts() {
+        let json = serde_json::json!({
+            "output": [
+                {"type": "reasoning", "summary": []},
+                {"type": "message", "content": [
+                    {"type": "output_text", "text": "Hello, "},
+                    {"type": "output_text", "text": "world"}
+                ]}
+            ]
+        });
+        assert_eq!(extract_responses_text(&json), "Hello, world");
+    }
+
+    #[test]
+    fn extract_responses_text_falls_back_to_output_text() {
+        let json = serde_json::json!({"output_text": "fallback"});
+        assert_eq!(extract_responses_text(&json), "fallback");
+    }
 }
